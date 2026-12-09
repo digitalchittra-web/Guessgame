@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Guess Who?! — The Celebrity Heads Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2e46e3;
+    --cream:#fdf3da;
+    --cream-soft:#fff8e7;
+    --navy:#17134a;
+    --yellow:#f7c948;
+    --green:#3fae56;
+    --red:#e2504f;
+    --muted:rgba(23,19,74,.6);
+    --radius:14px;
+    --shadow: 6px 6px 0 var(--navy);
+    --shadow-sm: 4px 4px 0 var(--navy);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'Poppins','Segoe UI',system-ui,Arial,sans-serif;
+    background:var(--blue);
+    color:var(--navy);
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  #app{ width:100%; max-width:480px; min-height:100vh; display:flex; flex-direction:column; padding:22px 18px 40px; position:relative; }
+  .screen{ display:none; flex-direction:column; flex:1; animation:fadeIn .3s ease; }
+  .screen.active{ display:flex; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .page-title{ font-family:'Anton','Arial Narrow',Impact,sans-serif; color:#fff; text-align:center;
+    font-size:2.1rem; text-transform:uppercase; letter-spacing:.5px; margin:6px 0 18px; line-height:1.15; }
+  .page-sub{ text-align:center; color:rgba(255,255,255,.85); font-size:.85rem; margin:-10px 0 16px; font-weight:600; }
+
+  .panel{ background:var(--cream); border:3px solid var(--navy); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 18px; margin-bottom:18px; color:var(--navy); }
+  .panel-label{ font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; font-weight:800; margin:0 0 12px;
+    display:flex; justify-content:space-between; align-items:center; color:var(--navy); }
+  .panel-instruction{ font-size:.92rem; font-weight:600; margin:0 0 16px; color:var(--navy); }
+  .link-btn{ background:none; border:none; color:var(--blue); font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:underline; padding:0; }
+
+  .mode-row{ display:flex; gap:8px; margin-bottom:16px; }
+  .mode-btn{ flex:1; padding:10px 4px; border:2px solid var(--navy); border-radius:10px; background:var(--cream-soft);
+    font-weight:700; font-size:.76rem; text-align:center; cursor:pointer; color:var(--navy); font-family:inherit; }
+  .mode-btn.active{ background:var(--yellow); box-shadow:var(--shadow-sm); }
+  .mode-btn:active{ transform:translate(2px,2px); }
+
+  .cat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cat-card{ background:var(--cream-soft); border:2px solid var(--navy); border-radius:12px;
+    padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; }
+  .cat-card .icon{ font-size:1.5rem; }
+  .cat-card .label{ font-size:.82rem; font-weight:700; text-align:center; }
+  .cat-card .count{ font-size:.68rem; color:var(--muted); }
+  .cat-card.active{ background:var(--yellow); box-shadow:var(--shadow-sm); }
+  .cat-card:active{ transform:scale(.97); }
+
+  .pill-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .pill{ flex:1; min-width:56px; text-align:center; padding:10px 6px; border-radius:10px;
+    background:var(--cream-soft); border:2px solid var(--navy); font-weight:700; cursor:pointer; font-size:.86rem; color:var(--navy); }
+  .pill.active{ background:var(--yellow); box-shadow:var(--shadow-sm); }
+
+  .player-summary{ font-weight:800; font-size:.92rem; margin-bottom:10px; color:var(--navy); }
+  .player-names{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; max-height:220px; overflow-y:auto; }
+  .player-row{ display:flex; align-items:center; gap:8px; }
+  .player-row input{ flex:1; width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    color:var(--navy); padding:9px 12px; font-size:.86rem; font-family:inherit; font-weight:600; }
+  .player-row .remove-btn{ width:36px; height:36px; flex-shrink:0; border-radius:8px; border:2px solid var(--navy);
+    background:var(--red); color:#fff; font-weight:800; font-size:.95rem; cursor:pointer; }
+  .player-row .remove-btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .add-player-row{ display:flex; gap:8px; }
+  .add-player-row input{ flex:1; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    color:var(--navy); padding:9px 12px; font-size:.86rem; font-family:inherit; font-weight:600; }
+  .add-player-row button{ flex:none; }
+
+  #friend-name-input{ width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    color:var(--navy); padding:14px; font-size:1.05rem; font-family:inherit; font-weight:700; text-align:center; }
+
+  textarea{ width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    color:var(--navy); padding:10px; font-size:.84rem; resize:vertical; min-height:50px; font-family:inherit; }
+  .row{ display:flex; gap:8px; margin-top:8px; }
+  .btn{ border:2px solid var(--navy); border-radius:10px; padding:10px 14px; font-size:.82rem; font-weight:700;
+    cursor:pointer; color:var(--navy); background:var(--cream-soft); font-family:inherit; }
+  .btn:active{ transform:translate(2px,2px); }
+  .btn-small{ padding:8px 10px; font-size:.76rem; flex:1; }
+
+  .btn-cta{ display:block; width:100%; background:var(--yellow); border:3px solid var(--navy); border-radius:12px;
+    padding:17px; font-weight:800; font-size:1.02rem; color:var(--navy); box-shadow:var(--shadow);
+    cursor:pointer; text-align:center; font-family:inherit; transition:transform .08s, box-shadow .08s; }
+  .btn-cta:active{ transform:translate(4px,4px); box-shadow:0 0 0 var(--navy); }
+  .btn-cta:disabled{ opacity:.45; cursor:not-allowed; }
+
+  .btn-select{ display:flex; align-items:center; justify-content:space-between; width:100%;
+    background:var(--yellow); border:3px solid var(--navy); border-radius:10px; padding:15px 16px;
+    font-weight:800; font-size:.95rem; color:var(--navy); box-shadow:var(--shadow-sm); cursor:pointer;
+    margin-bottom:12px; font-family:inherit; transition:transform .08s, box-shadow .08s; }
+  .btn-select:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--navy); }
+  .btn-select .arrow{ font-size:1.1rem; }
+
+  .btn-row2{ display:block; width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    padding:13px; font-weight:700; text-align:center; color:var(--navy); cursor:pointer; margin-bottom:10px;
+    font-family:inherit; font-size:.88rem; }
+  .btn-row2:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn-row2:active{ transform:translate(2px,2px); }
+
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; background:var(--cream-soft);
+    border:2px solid var(--navy); border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:.8rem; font-weight:600; }
+  .switch{ width:42px; height:24px; border-radius:20px; background:#d8d4ef; position:relative; cursor:pointer;
+    flex-shrink:0; border:2px solid var(--navy); }
+  .switch.on{ background:var(--green); }
+  .switch::after{ content:''; position:absolute; top:1px; left:1px; width:16px; height:16px; border-radius:50%;
+    background:#fff; transition:left .15s; border:1px solid var(--navy); }
+  .switch.on::after{ left:18px; }
+
+  .highscore{ text-align:center; margin-top:4px; font-size:.78rem; color:rgba(255,255,255,.85); font-weight:600; }
+  .highscore b{ color:var(--yellow); }
+
+  .countdown-wrap{ flex:1; display:flex; align-items:center; justify-content:center; }
+  .countdown-number{ font-family:'Anton','Arial Narrow',Impact,sans-serif; font-size:9rem; color:var(--yellow);
+    text-shadow:6px 6px 0 var(--navy); animation:countPop .5s ease; }
+  @keyframes countPop{ 0%{ transform:scale(.4); opacity:0; } 60%{ transform:scale(1.15); opacity:1; } 100%{ transform:scale(1); } }
+
+  .progress-dots{ display:flex; gap:6px; justify-content:center; margin:0 0 14px; }
+  .progress-dots span{ width:8px; height:8px; border-radius:50%; background:rgba(23,19,74,.2); display:inline-block; }
+  .progress-dots span.done{ background:var(--navy); }
+  .progress-dots span.active{ background:var(--blue); }
+
+  /* GAME SCREEN */
+  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .chip{ background:var(--cream); border:2px solid var(--navy); border-radius:10px; padding:8px 14px; font-weight:800; }
+  .chip.warn{ background:var(--red); color:#fff; animation:pulse 1s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.6;} }
+  .timer-track{ height:8px; border-radius:6px; background:rgba(255,255,255,.3); overflow:hidden; margin-bottom:14px; border:2px solid var(--navy); }
+  .timer-fill{ height:100%; background:var(--yellow); transition:width 1s linear; }
+
+  .card-wrap{ flex:1; display:flex; align-items:center; justify-content:center; position:relative; min-height:300px; }
+  .flashcard{ width:100%; aspect-ratio:3/4; max-height:56vh; border-radius:var(--radius); position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:22px;
+    text-align:center; background:var(--cream); border:3px solid var(--navy); box-shadow:var(--shadow);
+    touch-action:none; cursor:grab; }
+  .flashcard.flip180{ transform:rotate(180deg); }
+  .avatar{ width:112px; height:112px; border-radius:20px; overflow:hidden; flex-shrink:0; border:2px solid var(--navy); background:#fff; }
+  .avatar img, .avatar svg{ display:block; width:100%; height:100%; object-fit:cover; }
+  .cat-badge{ position:absolute; top:14px; left:14px; background:var(--yellow); border:2px solid var(--navy);
+    border-radius:20px; padding:4px 12px; font-size:.72rem; font-weight:800; color:var(--navy); }
+  .flashcard h2{ font-size:1.5rem; margin:0; line-height:1.25; color:var(--navy); }
+  .swipe-hint{ font-size:.72rem; color:var(--muted); font-weight:600; }
+
+  .feedback-overlay{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:5rem; opacity:0; pointer-events:none; }
+  .feedback-overlay.show{ animation:popFade .5s ease; }
+  @keyframes popFade{ 0%{opacity:0; transform:scale(.5);} 30%{opacity:1; transform:scale(1.1);} 100%{opacity:0; transform:scale(1.3);} }
+
+  .action-row{ display:flex; gap:14px; margin-top:16px; }
+  .action-btn{ flex:1; border:3px solid var(--navy); border-radius:14px; padding:17px 10px; font-size:1.2rem;
+    font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    color:var(--navy); box-shadow:var(--shadow-sm); font-family:inherit; transition:transform .08s, box-shadow .08s; }
+  .action-btn:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--navy); }
+  .action-skip{ background:var(--red); color:#fff; }
+  .action-correct{ background:var(--green); color:#fff; }
+
+  .game-footer{ text-align:center; font-size:.7rem; color:rgba(255,255,255,.75); margin-top:10px; font-weight:600; }
+
+  .end-score{ text-align:center; margin:4px 0 10px; }
+  .end-score .num{ font-size:3.2rem; font-weight:800; color:var(--blue); font-family:'Anton',sans-serif; }
+  .lists{ display:flex; gap:10px; margin-top:6px; }
+  .list-col{ flex:1; background:var(--cream-soft); border:2px solid var(--navy); border-radius:12px; padding:10px; max-height:240px; overflow-y:auto; }
+  .list-col h3{ font-size:.76rem; margin:0 0 8px; text-align:center; }
+  .list-col ul{ list-style:none; margin:0; padding:0; font-size:.76rem; }
+  .list-col li{ padding:4px 0; border-bottom:1px solid rgba(23,19,74,.1); }
+
+  .reveal-content{ display:flex; flex-direction:column; align-items:center; gap:14px; filter:blur(20px); transition:filter .15s; }
+  .reveal-content.shown{ filter:blur(0); }
+  .hold-hint{ font-size:.78rem; color:var(--muted); margin-top:8px; font-weight:600; }
+
+  .admin-list{ margin-top:4px; }
+  .admin-row{ display:flex; align-items:center; gap:10px; background:var(--cream-soft); border:2px solid var(--navy);
+    border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer; }
+  .admin-row .player-tag{ font-size:.66rem; color:var(--muted); font-weight:700; }
+  .admin-row .name-blur{ filter:blur(6px); transition:filter .15s; font-weight:700; }
+  .admin-row.revealed .name-blur{ filter:blur(0); }
+  .admin-avatar{ width:38px; height:38px; border-radius:8px; overflow:hidden; flex-shrink:0; border:2px solid var(--navy); background:#fff; }
+  .admin-avatar img, .admin-avatar svg{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  .lb-row{ display:flex; align-items:center; gap:10px; padding:11px 6px; border-bottom:2px solid rgba(23,19,74,.12); font-weight:700; }
+  .lb-row:last-child{ border-bottom:none; }
+  .lb-rank{ width:30px; text-align:center; font-size:1.05rem; }
+  .lb-name{ flex:1; }
+  .lb-score{ font-weight:800; color:var(--blue); }
+
+  footer.credit{ text-align:center; font-size:.68rem; color:rgba(255,255,255,.7); margin-top:14px; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="screen-start">
+    <h1 class="page-title">Guess Who?!</h1>
+
+    <div class="panel" id="categories-panel">
+      <div class="panel-label"><span>Choose Categories</span><button class="link-btn" id="btn-select-all">select all</button></div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">Game Mode</div>
+      <div class="mode-row" id="mode-row">
+        <div class="mode-btn" data-mode="solo">🎯 Solo</div>
+        <div class="mode-btn" data-mode="turns">🔁 Turns</div>
+        <div class="mode-btn" data-mode="party">🎉 Party</div>
+        <div class="mode-btn" data-mode="friends">🤝 Friends</div>
+      </div>
+
+      <div id="timer-box">
+        <div class="panel-label">Round Length</div>
+        <div class="pill-row" id="timer-row">
+          <div class="pill" data-time="30">30s</div>
+          <div class="pill active" data-time="60">60s</div>
+          <div class="pill" data-time="90">90s</div>
+          <div class="pill" data-time="120">120s</div>
+        </div>
+      </div>
+
+      <div id="players-box" style="display:none; margin-top:16px;">
+        <div class="panel-label">Players</div>
+        <div class="player-summary" id="player-summary">👥 2 players will play</div>
+        <div class="player-names" id="player-names"></div>
+        <div class="add-player-row">
+          <input type="text" id="new-player-input" placeholder="Type a player's name...">
+          <button class="btn btn-small" id="btn-add-player" type="button">+ Add Player</button>
+        </div>
+      </div>
+
+      <div id="custom-box" style="margin-top:16px;">
+        <div class="panel-label">Add Your Own Names (optional)</div>
+        <textarea id="custom-input" placeholder="Names separated by commas or new lines..."></textarea>
+        <div class="row">
+          <button class="btn btn-small" id="btn-add-custom">+ Add</button>
+          <button class="btn btn-small" id="btn-clear-custom">Clear</button>
+        </div>
+      </div>
+
+      <div class="toggle-row" id="motion-row" style="display:none; margin-top:14px;">
+        <span>📱 Tilt phone to play</span>
+        <div class="switch" id="motion-switch"></div>
+      </div>
+      <div class="toggle-row" style="margin-top:14px;">
+        <span>🔊 Sound effects</span>
+        <div class="switch on" id="sound-switch"></div>
+      </div>
+    </div>
+
+    <button class="btn-cta" id="btn-start">▶ Start Game</button>
+    <div class="highscore" id="highscore-label"></div>
+    <footer class="credit">345 of 440 names show real photos (credits in images/CREDITS.txt) — everyone else gets an illustrated portrait. Drop your own photo into images/ to override any card.</footer>
+  </div>
+
+  <!-- WHO GOES FIRST SCREEN -->
+  <div class="screen" id="screen-whofirst">
+    <h1 class="page-title">Who Goes First?</h1>
+    <div class="panel">
+      <p class="panel-instruction">Tap a name to choose the first guesser.</p>
+      <div id="whofirst-list"></div>
+      <button class="btn-row2" id="btn-choose-for-us">Choose for us</button>
+      <button class="btn-row2" id="btn-randomize-turns">🔀 Randomize the whole turn order</button>
+      <button class="btn-row2" id="btn-edit-players">Edit players and settings</button>
+    </div>
+  </div>
+
+  <!-- PASS TURN SCREEN -->
+  <div class="screen" id="screen-passturn">
+    <h1 class="page-title">Pass the Phone!</h1>
+    <div class="panel" style="text-align:center;">
+      <div class="panel-label" id="passturn-progress" style="justify-content:center;">Turn 1 of 4</div>
+      <div style="font-size:1.5rem; font-weight:800; margin:10px 0 16px;">
+        It's <span id="passturn-name" style="color:var(--blue);">Player 1</span>'s turn!
+      </div>
+      <p class="panel-instruction">Hand them the device. Everyone else gives clues once the timer starts.</p>
+      <button class="btn-cta" id="btn-start-turn">▶ Start Turn</button>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN SCREEN -->
+  <div class="screen" id="screen-countdown">
+    <h1 class="page-title">Get Ready!</h1>
+    <div class="countdown-wrap">
+      <div class="countdown-number" id="countdown-number">3</div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="screen" id="screen-game">
+    <div class="topbar">
+      <div class="chip">✅ <span id="live-score">0</span></div>
+      <button class="btn btn-small" id="btn-flip" style="flex:none;">🙃 Flip</button>
+      <div class="chip" id="timer-chip">60</div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+
+    <div class="card-wrap">
+      <div class="flashcard" id="flashcard">
+        <div class="cat-badge" id="card-cat-badge"></div>
+        <div class="avatar" id="card-avatar"></div>
+        <h2 id="card-name">Loading...</h2>
+        <div class="swipe-hint">swipe or tap: ✅ right · ⏭️ left</div>
+        <div class="feedback-overlay" id="feedback-overlay"></div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn action-skip" id="btn-skip">⏭️ Skip</button>
+      <button class="action-btn action-correct" id="btn-correct">✅ Got it!</button>
+    </div>
+    <div class="game-footer">←/→ arrow keys also work · <span id="cards-left"></span> cards left</div>
+  </div>
+
+  <!-- END SCREEN (solo mode) -->
+  <div class="screen" id="screen-end">
+    <h1 class="page-title" id="end-title">Time's Up!</h1>
+    <div class="panel">
+      <div class="end-score">
+        <div class="num" id="end-score">0</div>
+        <div class="panel-instruction" style="margin:0; text-align:center;">names guessed</div>
+      </div>
+      <div class="highscore" id="end-highscore" style="color:var(--navy);"></div>
+
+      <div class="lists">
+        <div class="list-col">
+          <h3>✅ Correct</h3>
+          <ul id="list-correct"></ul>
+        </div>
+        <div class="list-col">
+          <h3>⏭️ Skipped</h3>
+          <ul id="list-skipped"></ul>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-cta" id="btn-replay">🔁 Play Again (same settings)</button>
+    <button class="btn-row2" id="btn-new-categories" style="margin-top:10px;">⬅ Change Categories</button>
+  </div>
+
+  <!-- LEADERBOARD SCREEN (turns mode) -->
+  <div class="screen" id="screen-leaderboard">
+    <h1 class="page-title">🏆 Leaderboard</h1>
+    <div class="panel">
+      <div id="leaderboard-list"></div>
+    </div>
+    <button class="btn-cta" id="btn-leaderboard-replay">🔁 Play Again (same players)</button>
+    <button class="btn-row2" id="btn-leaderboard-menu" style="margin-top:10px;">⬅ Back to Menu</button>
+  </div>
+
+  <!-- FRIEND MODE: NAME-ASSIGNMENT INPUT SCREEN -->
+  <div class="screen" id="screen-friend-input">
+    <h1 class="page-title">Assign a Name!</h1>
+    <div class="panel">
+      <div class="panel-label" id="friend-input-progress" style="justify-content:center;">1 of 4</div>
+
+      <div id="friend-gate">
+        <p class="panel-instruction" style="text-align:center;">
+          Pass the device to <b id="friend-input-assigner">Player 1</b>.<br>
+          <b id="friend-input-target-hide">Player 4</b> must look away!
+        </p>
+        <button class="btn-cta" id="btn-friend-ready">I'm ready</button>
+      </div>
+
+      <div id="friend-type-box" style="display:none;">
+        <p class="panel-instruction" style="text-align:center;">
+          Give <b id="friend-input-target">Player 4</b> their secret identity.<br>Any name — celebrity, cartoon, inside joke!
+        </p>
+        <input type="text" id="friend-name-input" placeholder="Type a name...">
+        <button class="btn-cta" id="btn-friend-submit" style="margin-top:14px;">Submit &amp; Pass On ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTY REVEAL SCREEN -->
+  <div class="screen" id="screen-party-reveal">
+    <h1 class="page-title" id="reveal-player-label">Player 1</h1>
+    <p class="page-sub" id="reveal-instruction">Everyone EXCEPT this player should look. Press &amp; hold to reveal, then pass it on!</p>
+    <div class="progress-dots" id="reveal-dots"></div>
+    <div class="card-wrap">
+      <div class="flashcard" id="reveal-card">
+        <div class="cat-badge" id="reveal-cat-badge"></div>
+        <div class="reveal-content" id="reveal-content">
+          <div class="avatar" id="reveal-avatar"></div>
+          <h2 id="reveal-name">???</h2>
+        </div>
+        <div class="hold-hint">👇 press &amp; hold to reveal</div>
+      </div>
+    </div>
+    <button class="btn-row2" id="btn-switch-identity">🔀 Switch</button>
+    <button class="btn-cta" id="btn-reveal-next">Next Player ➜</button>
+  </div>
+
+  <!-- PARTY DONE SCREEN -->
+  <div class="screen" id="screen-party-done">
+    <h1 class="page-title">Everyone's Set!</h1>
+    <div class="panel">
+      <p class="panel-instruction">Ask yes-or-no questions out loud to figure out your secret identity. Good luck! 🎉</p>
+      <button class="btn btn-small" id="btn-toggle-admin">🙈 Peek at Answers (host only)</button>
+      <div class="admin-list" id="admin-list" style="display:none;"></div>
+    </div>
+    <button class="btn-cta" id="btn-party-replay">🔁 New Party (reshuffle names)</button>
+    <button class="btn-row2" id="btn-party-menu" style="margin-top:10px;">⬅ Back to Menu</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- DATA ---------------- */
+  const CATEGORY_DEFS = [
+    { key:'hollywood', label:'Hollywood', icon:'🎬', names:[
+      "Tom Cruise","Leonardo DiCaprio","Brad Pitt","Johnny Depp","Will Smith","Dwayne Johnson",
+      "Robert Downey Jr.","Chris Hemsworth","Tom Hanks","Denzel Washington","Morgan Freeman",
+      "Keanu Reeves","Ryan Reynolds","Hugh Jackman","Matt Damon","Samuel L. Jackson","Chris Evans",
+      "Chris Pratt","George Clooney","Mark Wahlberg","Will Ferrell","Robert Pattinson",
+      "Timothée Chalamet","Ryan Gosling","Jennifer Lawrence","Scarlett Johansson","Angelina Jolie",
+      "Emma Watson","Meryl Streep","Julia Roberts","Sandra Bullock","Margot Robbie","Zendaya",
+      "Anne Hathaway","Natalie Portman","Jennifer Aniston","Nicole Kidman","Charlize Theron",
+      "Emma Stone","Gal Gadot","Al Pacino","Robert De Niro","Harrison Ford","Jack Nicholson",
+      "Clint Eastwood","Eddie Murphy","Jim Carrey","Adam Sandler","Daniel Craig","Hugh Grant",
+      "Idris Elba","Michael B. Jordan","Zoe Saldana","Viola Davis","Cate Blanchett",
+      "Reese Witherspoon","Amy Adams","Jessica Chastain","Florence Pugh","Tom Holland","Willem Dafoe",
+      "Jackie Chan","Jet Li","Bruce Lee"
+    ]},
+    { key:'bollywood', label:'Bollywood', icon:'🎭', names:[
+      "Shah Rukh Khan","Amitabh Bachchan","Salman Khan","Aamir Khan","Akshay Kumar","Hrithik Roshan",
+      "Ranbir Kapoor","Ranveer Singh","Varun Dhawan","Ayushmann Khurrana","Vicky Kaushal",
+      "Shahid Kapoor","Saif Ali Khan","Kartik Aaryan","Rajkummar Rao","Deepika Padukone",
+      "Priyanka Chopra","Katrina Kaif","Alia Bhatt","Kareena Kapoor","Kajol","Madhuri Dixit",
+      "Vidya Balan","Anushka Sharma","Kriti Sanon","Sara Ali Khan","Janhvi Kapoor","Rajinikanth",
+      "Kamal Haasan","Prabhas","Allu Arjun","Yash","A.R. Rahman","Karan Johar",
+      "Govinda","Anil Kapoor","Sanjay Dutt","Nawazuddin Siddiqui","Irrfan Khan","Manoj Bajpayee",
+      "Pankaj Tripathi","Tabu","Sridevi","Juhi Chawla","Raveena Tandon","Sonam Kapoor",
+      "Taapsee Pannu","Bhumi Pednekar","Vijay Deverakonda","Mahesh Babu","Dhanush","Ajay Devgn",
+      "Preity Zinta","Rani Mukerji","Bipasha Basu","John Abraham","Abhishek Bachchan",
+      "Emraan Hashmi","Himesh Reshammiya","Shreya Ghoshal","Sonu Nigam","KK","Mallika Sherawat",
+      "Esha Deol","Amrita Rao","Rakhi Sawant","Sunny Deol",
+      "Johnny Lever","Rajpal Yadav","Kader Khan","Paresh Rawal","Boman Irani","Arshad Warsi"
+    ]},
+    { key:'nepali', label:'Nepali Stars', icon:'🏔️', names:[
+      "Rajesh Hamal","Nikhil Upreti","Dayahang Rai","Deepa Shree Niraula","Paul Shah","Anmol K.C.",
+      "Aryan Sigdel","Rekha Thapa","Priyanka Karki","Swastima Khadka","Jassita Gurung","Pooja Sharma",
+      "Keki Adhikari","Namrata Shrestha","Richa Sharma","Reecha Sharma","Karishma Manandhar",
+      "Barsha Raut","Sushma Karki","Khagendra Lamichhane","Bipul Chettri","Sabin Rai","1974 AD",
+      "Nepathya","Narayan Gopal","Aruna Lama","Ani Choying Drolma","Prashant Tamang","Mamata Sharma",
+      "Yama Buddha","VTEN","Samragyee RL Shah","Shilpa Maskey","Buddhi Tamang",
+      "Bhuwan K.C.","Biraj Bhatta","Saugat Malla","Rajesh Payal Rai",
+      "Shree Krishna Shrestha","Raju Lama","Phatteman",
+      "Jharana Thapa","Niruta Singh","Kali Prasad Baskota","Sugam Pokharel","Nima Rumba",
+      "Deepak Bajracharya","Melina Rai","Komal Oli","Ram Krishna Dhakal","Deep Shrestha",
+      "KP Sharma Oli","Pushpa Kamal Dahal","Sher Bahadur Deuba","Mahesh Basnet","Balen Shah",
+      "Sudan Gurung","Harka Sampang","Mohan Adhikari","Pookie Baba",
+      "Hari Bansha Acharya","Madan Krishna Shrestha"
+    ]},
+    { key:'music', label:'Music Icons', icon:'🎵', names:[
+      "Beyoncé","Rihanna","Ed Sheeran","Justin Bieber","Ariana Grande","Taylor Swift","Billie Eilish",
+      "Drake","Adele","Bruno Mars","Elton John","Madonna","Michael Jackson","Freddie Mercury",
+      "Elvis Presley","The Weeknd","Lady Gaga","Shawn Mendes","Dua Lipa","Katy Perry","Harry Styles",
+      "BTS","Selena Gomez","Post Malone","Kanye West","Eminem","Jay-Z","Whitney Houston",
+      "Celine Dion","Stevie Wonder","Bob Marley","John Lennon","Paul McCartney","Prince",
+      "David Bowie","Mariah Carey","Cardi B","Nicki Minaj","Travis Scott","Olivia Rodrigo",
+      "Sabrina Carpenter","Chris Martin"
+    ]},
+    { key:'sports', label:'Sports Legends', icon:'🏆', names:[
+      "Cristiano Ronaldo","Lionel Messi","LeBron James","Michael Jordan","Serena Williams",
+      "Roger Federer","Usain Bolt","Virat Kohli","Neymar","Kobe Bryant","Muhammad Ali","Tiger Woods",
+      "Rafael Nadal","Novak Djokovic","Simone Biles","Michael Phelps","Tom Brady","Kylian Mbappé",
+      "Sachin Tendulkar","MS Dhoni","David Beckham","Pelé","Diego Maradona","Shaquille O'Neal",
+      "Venus Williams","Stephen Curry","Lewis Hamilton","Conor McGregor","Mike Tyson",
+      "Kevin Durant","Zinedine Zidane","Andrés Iniesta","Ronaldinho","Rohit Sharma","Babar Azam",
+      "Naomi Osaka","Caitlin Clark","Floyd Mayweather","Max Verstappen","Carlos Alcaraz","Erling Haaland",
+      "Ronaldo Nazário","The Undertaker","John Cena"
+    ]},
+    { key:'history', label:'History & Icons', icon:'📜', names:[
+      "Albert Einstein","Mahatma Gandhi","Nelson Mandela","Abraham Lincoln","Martin Luther King Jr.",
+      "Queen Elizabeth II","Barack Obama","Nikola Tesla","Marie Curie","William Shakespeare",
+      "Isaac Newton","Charles Darwin","Cleopatra","Julius Caesar","Leonardo da Vinci",
+      "Winston Churchill","Napoleon Bonaparte","Mother Teresa","Steve Jobs","Walt Disney",
+      "Bill Gates","Elon Musk","Oprah Winfrey","Malala Yousafzai","Princess Diana",
+      "George Washington","Thomas Edison","Galileo Galilei","Aristotle","Socrates",
+      "Vladimir Putin","Xi Jinping","Pope Francis","Dalai Lama","Jeff Bezos","Mark Zuckerberg",
+      "Stephen Hawking","Prithvi Narayan Shah","Gautama Buddha","Bhanu Bhakta Acharya",
+      "Adolf Hitler","Kim Jong Un","Donald Trump","Benjamin Netanyahu","Osama bin Laden","Jesus Christ",
+      "King Charles III","Queen Camilla","Warren Buffett","Mukesh Ambani","Bernard Arnault","Jack Ma",
+      "Ram","Sita","Hanuman","Ravan","Laxman"
+    ]},
+    { key:'cartoons', label:'Cartoons & Fiction', icon:'🦸', names:[
+      "Mickey Mouse","SpongeBob SquarePants","Batman","Superman","Spider-Man","Harry Potter",
+      "Sherlock Holmes","Mario","Pikachu","Shrek","Elsa","Simba","Woody","Buzz Lightyear",
+      "Homer Simpson","Tom (Tom and Jerry)","Scooby-Doo","Bugs Bunny","Darth Vader","Iron Man",
+      "Wonder Woman","James Bond","Jack Sparrow","Yoda","Winnie the Pooh","Donald Duck",
+      "Goofy","Popeye","Garfield","Charlie Brown","Dora the Explorer","Peter Pan","Aladdin",
+      "Hermione Granger","Luke Skywalker","Captain America","Thor","Hulk","Black Widow",
+      "Scarlet Witch","Doctor Strange","Black Panther","Groot","Nick Fury","Loki","Joker",
+      "The Flash","Aquaman","Harley Quinn","Doraemon","The Pink Panther","Wile E. Coyote",
+      "Road Runner","Tweety","Chip 'n Dale","Puss in Boots","Courage the Cowardly Dog",
+      "Powerpuff Girls","Pluto","Stitch","The Nun (Valak)","Annabelle",
+      "Casper the Friendly Ghost","Pennywise","Sonic the Hedgehog","Godzilla","Goku","Barbie",
+      "Optimus Prime","Hello Kitty","Kermit the Frog","Snoopy","Asterix","Fred Flintstone",
+      "Luffy","Thanos","Daffy Duck"
+    ]},
+    { key:'influencers', label:'Influencers', icon:'🌐', names:[
+      "MrBeast","IShowSpeed","PewDiePie","Khaby Lame","Logan Paul","Salt Bae",
+      "Harambe","Grumpy Cat","Doge (Kabosu)","Keyboard Cat"
+    ]},
+    { key:'desi', label:'Desi TV & Film', icon:'📺', names:[
+      "Baburao (Hera Pheri)","Gabbar Singh","Circuit (Munna Bhai)","Shaktiman",
+      "Son Pari","Magic Pencil (Shaka Laka Boom Boom)","Chhote Pandit (Bhool Bhulaiyaa)",
+      "Chhota Don","Crime Master Gogo","Uday Shetty (Welcome)","Majnu Bhai (Welcome)"
+    ]}
+  ];
+
+  const STORAGE = {
+    highScore:'guessGame.highScore',
+    custom:'guessGame.customNames',
+    selected:'guessGame.selectedCategories',
+    timer:'guessGame.timerDuration',
+    sound:'guessGame.soundOn'
+  };
+
+  /* ---------------- STATE ---------------- */
+  const state = {
+    categories: {},
+    selected: new Set(),
+    timerDuration: 60,
+    soundOn: true,
+    motionOn: false,
+    queue: [],
+    current: null,
+    score: 0,
+    correctList: [],
+    skippedList: [],
+    timeLeft: 0,
+    timerId: null,
+    flipped: false,
+    dragging:false, dragStartX:0, dragStartY:0, dragDX:0,
+    orientBaseline:null, orientReady:true
+  };
+  CATEGORY_DEFS.forEach(c => state.categories[c.key] = c);
+
+  let gameMode = 'solo'; // 'solo' | 'turns' | 'party'
+
+  const playersConfig = { names:['Player 1','Player 2'] };
+  const partyState = { assignments: [], idx: 0, leftoverPool: [] };
+  const turnState = { baseNames: [], order: [], idx: 0, results: [] };
+  const friendState = { names: [], perm: [], submitted: [], inputIdx: 0 };
+
+  /* ---------------- UTIL ---------------- */
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function hashStr(s){
+    let h = 0;
+    for(let i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+
+  /* Random permutation where perm[i] !== i for every i, so nobody ever gets assigned to name themself. */
+  function derangement(n){
+    if(n < 2) return null;
+    let perm;
+    do {
+      perm = shuffle(Array.from({length:n}, (_,i)=>i));
+    } while(perm.some((v,i)=>v===i));
+    return perm;
+  }
+
+  function slugify(name){
+    return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+  }
+
+  function shadeColor(hex, percent){
+    const num = parseInt(hex.slice(1), 16);
+    const clamp = v => Math.min(255, Math.max(0, v));
+    const r = clamp((num >> 16) + Math.round(2.55 * percent));
+    const g = clamp(((num >> 8) & 0xff) + Math.round(2.55 * percent));
+    const b = clamp((num & 0xff) + Math.round(2.55 * percent));
+    return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+  }
+
+  /* Original generic "creature" art for the Cartoons & Fiction category — deliberately
+     generic (no ears/markings/colors borrowed from any specific franchise) so it never
+     reproduces a trademarked character design, just gives fictional names a friendlier
+     fit than a human-portrait avatar would. */
+  function creatureSVG(name, icon){
+    const h = hashStr(name);
+    const hue = h % 360;
+    const bodyColor = `hsl(${hue},62%,56%)`;
+    const bodyShadow = `hsl(${hue},55%,38%)`;
+    const earStyle = (h >> 3) % 3;
+    const mouthStyle = (h >> 6) % 2;
+    const hasSpots = (h >> 9) % 2 === 1;
+
+    let ears = '';
+    if(earStyle === 0){
+      ears = `<circle cx="27" cy="27" r="12" fill="${bodyColor}"/><circle cx="73" cy="27" r="12" fill="${bodyColor}"/>`;
+    } else if(earStyle === 1){
+      ears = `<path d="M21 34 L17 8 L40 27 Z" fill="${bodyColor}"/><path d="M79 34 L83 8 L60 27 Z" fill="${bodyColor}"/>`;
+    } else {
+      ears = `<ellipse cx="21" cy="42" rx="10" ry="16" fill="${bodyColor}" transform="rotate(-18 21 42)"/><ellipse cx="79" cy="42" rx="10" ry="16" fill="${bodyColor}" transform="rotate(18 79 42)"/>`;
+    }
+
+    const spots = hasSpots
+      ? `<circle cx="33" cy="72" r="5" fill="${bodyShadow}" opacity="0.5"/><circle cx="66" cy="76" r="4" fill="${bodyShadow}" opacity="0.5"/>`
+      : '';
+
+    const mouth = mouthStyle === 0
+      ? `<path d="M40 72 Q50 80 60 72" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      : `<ellipse cx="50" cy="73" rx="6" ry="4.5" fill="#3a2a1a"/>`;
+
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cbg${h}" cx="50%" cy="38%" r="75%">
+          <stop offset="0%" stop-color="hsl(${hue},50%,28%)"/>
+          <stop offset="100%" stop-color="hsl(${(hue+20)%360},45%,12%)"/>
+        </radialGradient>
+        <filter id="cgrain${h}">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/>
+        </filter>
+      </defs>
+      <rect width="100" height="100" fill="url(#cbg${h})"/>
+      ${ears}
+      <ellipse cx="50" cy="62" rx="30" ry="28" fill="${bodyShadow}"/>
+      <ellipse cx="50" cy="60" rx="29" ry="27" fill="${bodyColor}"/>
+      ${spots}
+      <circle cx="38" cy="56" r="8" fill="#fff"/><circle cx="39" cy="57" r="4" fill="#2b2b2b"/><circle cx="40.5" cy="55" r="1.3" fill="#fff"/>
+      <circle cx="62" cy="56" r="8" fill="#fff"/><circle cx="63" cy="57" r="4" fill="#2b2b2b"/><circle cx="64.5" cy="55" r="1.3" fill="#fff"/>
+      <ellipse cx="50" cy="66" rx="5" ry="3.5" fill="${bodyShadow}"/>
+      ${mouth}
+      <rect width="100" height="100" filter="url(#cgrain${h})" opacity="0.6"/>
+      <circle cx="80" cy="80" r="15" fill="rgba(0,0,0,.4)"/>
+      <text x="80" y="86" font-size="15" text-anchor="middle">${icon||'⭐'}</text>
+    </svg>`;
+  }
+
+  /* Original illustrated portrait — generated from a hash of the name, never a real
+     photo, so it can never depict any actual or copyrighted person. Used wherever no
+     rights-cleared photo exists (see images/CREDITS.txt for which names have one). */
+  function avatarSVG(name, icon){
+    if(icon === '🦸') return creatureSVG(name, icon);
+    const h = hashStr(name);
+    const hue = h % 360;
+    const skinTones = ['#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac','#f5cb9d','#a9714f','#7a4b2e'];
+    const skin = skinTones[h % skinTones.length];
+    const skinShadow = shadeColor(skin, -16);
+    const hairColors = ['#2b2b2b','#5a3825','#b8860b','#7a1f1f','#d3d3d3','#3b2f2f','#161616','#8b5e3c'];
+    const hairColor = hairColors[(h >> 5) % hairColors.length];
+    const hairStyle = (h >> 2) % 8;
+    const eyeStyle = (h >> 8) % 3;
+    const mouthStyle = (h >> 11) % 3;
+    const accessory = (h >> 14) % 5;
+
+    let hairBack = '', hairFront = '';
+    switch(hairStyle){
+      case 0: break; // bald
+      case 1: hairFront = `<path d="M22 40 Q50 6 78 40 L78 30 Q50 16 22 30 Z" fill="${hairColor}"/>`; break;
+      case 2: hairBack = `<circle cx="50" cy="34" r="29" fill="${hairColor}"/>`; hairFront = `<circle cx="50" cy="48" r="25" fill="${skin}"/>`; break;
+      case 3: hairBack = `<path d="M18 46 Q18 4 50 4 Q82 4 82 46 L82 60 Q74 50 74 60 L68 46 L32 46 L26 60 Q26 50 18 60 Z" fill="${hairColor}"/>`; break;
+      case 4: hairFront = `<path d="M18 38 Q50 -4 82 38 L82 46 Q50 28 18 46 Z" fill="${hairColor}"/><rect x="40" y="18" width="20" height="8" rx="3" fill="${hairColor}"/>`; break;
+      case 5: hairFront = `<path d="M20 42 Q50 6 80 42 L80 34 Q50 20 20 34 Z" fill="${hairColor}"/><circle cx="68" cy="30" r="7" fill="${hairColor}"/>`; break;
+      case 6: hairBack = `<path d="M16 50 Q14 6 50 4 Q86 6 84 50 L84 66 Q78 54 76 66 L70 48 L30 48 L24 66 Q22 54 16 66 Z" fill="${hairColor}"/>`; break;
+      case 7: hairFront = `<path d="M16 44 Q16 2 50 2 Q84 2 84 44 L84 36 Q50 44 16 36 Z" fill="${hairColor}"/>`; break;
+    }
+
+    const browY = eyeStyle === 2 ? 46 : 49;
+    const brows = `<path d="M30 ${browY} Q38 ${browY-4} 46 ${browY}" stroke="${hairColor}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M54 ${browY} Q62 ${browY-4} 70 ${browY}" stroke="${hairColor}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+
+    let eyes;
+    if(eyeStyle === 0){
+      eyes = `<circle cx="38" cy="56" r="4.2" fill="#2b2b2b"/><circle cx="39" cy="54.5" r="1.1" fill="#fff"/>
+        <circle cx="62" cy="56" r="4.2" fill="#2b2b2b"/><circle cx="63" cy="54.5" r="1.1" fill="#fff"/>`;
+    } else if(eyeStyle === 1){
+      eyes = `<path d="M32 56 Q38 50 44 56" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M56 56 Q62 50 68 56" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    } else {
+      eyes = `<ellipse cx="38" cy="56" rx="5.5" ry="3.4" fill="#fff" stroke="#2b2b2b" stroke-width="1.2"/><circle cx="38" cy="56" r="2.6" fill="#3a2a1a"/>
+        <ellipse cx="62" cy="56" rx="5.5" ry="3.4" fill="#fff" stroke="#2b2b2b" stroke-width="1.2"/><circle cx="62" cy="56" r="2.6" fill="#3a2a1a"/>`;
+    }
+
+    const mouth = mouthStyle === 0
+      ? `<path d="M38 70 Q50 80 62 70" stroke="#5a2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      : mouthStyle === 1
+      ? `<line x1="40" y1="72" x2="60" y2="72" stroke="#5a2d2d" stroke-width="3" stroke-linecap="round"/>`
+      : `<ellipse cx="50" cy="72" rx="8" ry="6" fill="#7a3a3a"/><rect x="43" y="68" width="14" height="3" rx="1.5" fill="#fff"/>`;
+
+    let accessoryMark = '';
+    if(accessory === 1){
+      accessoryMark = `<circle cx="38" cy="56" r="8" fill="none" stroke="#222" stroke-width="2"/><circle cx="62" cy="56" r="8" fill="none" stroke="#222" stroke-width="2"/><line x1="46" y1="56" x2="54" y2="56" stroke="#222" stroke-width="2"/>`;
+    } else if(accessory === 2){
+      accessoryMark = `<circle cx="22" cy="62" r="2.2" fill="#f7c948" stroke="#17134a" stroke-width="1"/><circle cx="78" cy="62" r="2.2" fill="#f7c948" stroke="#17134a" stroke-width="1"/>`;
+    } else if(accessory === 3){
+      accessoryMark = `<path d="M40 64 Q50 70 60 64 Q50 68 40 64" fill="${hairColor}"/>`;
+    } else if(accessory === 4){
+      accessoryMark = `<path d="M26 60 Q24 80 50 86 Q76 80 74 60 L68 74 Q50 82 32 74 Z" fill="${hairColor}" opacity="0.92"/>`;
+    }
+
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bg${h}" cx="50%" cy="38%" r="75%">
+          <stop offset="0%" stop-color="hsl(${hue},62%,52%)"/>
+          <stop offset="100%" stop-color="hsl(${(hue+30)%360},58%,24%)"/>
+        </radialGradient>
+        <radialGradient id="hl${h}" cx="42%" cy="30%" r="55%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="jw${h}" cx="50%" cy="88%" r="45%">
+          <stop offset="0%" stop-color="#000" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="grain${h}">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/>
+        </filter>
+      </defs>
+      <rect width="100" height="100" fill="url(#bg${h})"/>
+      ${accessory===4 ? '' : hairBack}
+      <ellipse cx="50" cy="60" rx="29" ry="32" fill="${skinShadow}"/>
+      <ellipse cx="50" cy="58" rx="28" ry="31" fill="${skin}"/>
+      <ellipse cx="50" cy="58" rx="28" ry="31" fill="url(#hl${h})"/>
+      <ellipse cx="50" cy="58" rx="28" ry="31" fill="url(#jw${h})"/>
+      ${hairFront}
+      ${brows}
+      ${eyes}
+      ${mouth}
+      ${accessoryMark}
+      <rect width="100" height="100" filter="url(#grain${h})" opacity="0.6"/>
+      <circle cx="80" cy="80" r="15" fill="rgba(0,0,0,.4)"/>
+      <text x="80" y="86" font-size="15" text-anchor="middle">${icon||'⭐'}</text>
+    </svg>`;
+  }
+
+  // Tried in order after the default images/<slug>.jpg: other formats in the main
+  // folder, then the same formats in images/by_design/ -- a separate folder for names
+  // intentionally excluded from the real-photo pipeline (fictional/IP characters, and
+  // a couple of historical figures kept off real photos for tone), so you can drop in
+  // your own image for any of those specifically without mixing it into the main folder.
+  const AVATAR_FALLBACK_PATHS = [
+    'images/__SLUG__.jpeg', 'images/__SLUG__.png', 'images/__SLUG__.webp',
+    'images/__SLUG__.JPG', 'images/__SLUG__.PNG',
+    'images/by_design/__SLUG__.jpg', 'images/by_design/__SLUG__.jpeg',
+    'images/by_design/__SLUG__.png', 'images/by_design/__SLUG__.webp'
+  ];
+  function handleAvatarError(img){
+    const tried = parseInt(img.dataset.tryIndex || '0', 10);
+    if(tried < AVATAR_FALLBACK_PATHS.length){
+      img.dataset.tryIndex = tried + 1;
+      img.src = AVATAR_FALLBACK_PATHS[tried].replace('__SLUG__', img.dataset.slug);
+    } else {
+      img.onerror = null;
+      img.src = img.dataset.fallback;
+    }
+  }
+  window.handleAvatarError = handleAvatarError;
+
+  /* Tries a real local photo first (images/<slug>.jpg and other formats), then the
+     same filename under images/by_design/ (for names intentionally excluded from the
+     automated fetch pipeline), and only then falls back to the generated avatar.
+     Drop your own licensed photos in using the naming scheme in images/README.txt --
+     any common image format works, not just .jpg. */
+  function avatarMarkup(name, icon){
+    const fallback = 'data:image/svg+xml,' + encodeURIComponent(avatarSVG(name, icon));
+    const slug = slugify(name);
+    const safeName = name.replace(/"/g,'&quot;');
+    return `<img src="images/${slug}.jpg" alt="${safeName}" data-slug="${slug}" data-fallback="${fallback}" onerror="handleAvatarError(this)">`;
+  }
+
+  function loadStorage(){
+    try{
+      const hs = localStorage.getItem(STORAGE.highScore);
+      if(hs) renderHighScore(parseInt(hs,10));
+      const custom = JSON.parse(localStorage.getItem(STORAGE.custom) || '[]');
+      if(custom.length){
+        state.categories['custom'] = { key:'custom', label:'My Custom List', icon:'⭐', names:custom };
+      }
+      const sel = JSON.parse(localStorage.getItem(STORAGE.selected) || 'null');
+      if(sel && sel.length) sel.forEach(k=>{ if(state.categories[k]) state.selected.add(k); });
+      else state.selected.add('hollywood');
+      const t = parseInt(localStorage.getItem(STORAGE.timer) || '60',10);
+      if([30,60,90,120].includes(t)) state.timerDuration = t;
+      const snd = localStorage.getItem(STORAGE.sound);
+      state.soundOn = snd === null ? true : snd === '1';
+    }catch(e){ state.selected.add('hollywood'); }
+  }
+
+  function getHighScore(){ return parseInt(localStorage.getItem(STORAGE.highScore) || '0', 10); }
+
+  function renderHighScore(val){
+    const el = document.getElementById('highscore-label');
+    el.innerHTML = val>0 ? `🏅 Best score: <b>${val}</b>` : '';
+  }
+
+  /* ---------------- AUDIO ---------------- */
+  let audioCtx = null;
+  function ensureAudio(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+  function beep(freq, dur, type){
+    if(!state.soundOn) return;
+    ensureAudio();
+    if(!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = 0.15;
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.stop(audioCtx.currentTime + dur);
+  }
+  function playCorrect(){ beep(880,0.18,'sine'); setTimeout(()=>beep(1180,0.18,'sine'),90); }
+  function playSkip(){ beep(220,0.25,'sawtooth'); }
+  function playTick(){ beep(440,0.06,'square'); }
+  function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+  /* ---------------- START SCREEN ---------------- */
+  function renderCategoryGrid(){
+    const grid = document.getElementById('cat-grid');
+    grid.innerHTML = '';
+    Object.values(state.categories).forEach(cat=>{
+      const card = document.createElement('div');
+      card.className = 'cat-card' + (state.selected.has(cat.key) ? ' active' : '');
+      card.innerHTML = `<div class="icon">${cat.icon}</div><div class="label">${cat.label}</div><div class="count">${cat.names.length} names</div>`;
+      card.addEventListener('click', ()=>{
+        if(state.selected.has(cat.key)) state.selected.delete(cat.key);
+        else state.selected.add(cat.key);
+        card.classList.toggle('active');
+        persistSelection();
+        updateStartButton();
+      });
+      grid.appendChild(card);
+    });
+    updateStartButton();
+  }
+
+  function persistSelection(){ localStorage.setItem(STORAGE.selected, JSON.stringify(Array.from(state.selected))); }
+
+  function buildPool(){
+    const pool = [];
+    state.selected.forEach(key=>{
+      const cat = state.categories[key];
+      if(!cat) return;
+      cat.names.forEach(n => pool.push({ name:n, catKey:key, catLabel:cat.label, catIcon:cat.icon }));
+    });
+    return pool;
+  }
+
+  function updateStartButton(){
+    const total = buildPool().length;
+    const btn = document.getElementById('btn-start');
+    if(gameMode === 'turns'){
+      btn.disabled = total < 3;
+      btn.textContent = total < 3 ? '▶ Pick a category to start' : `🔁 Choose Who Goes First (${playersConfig.names.length} players)`;
+    } else if(gameMode === 'party'){
+      const need = playersConfig.names.length;
+      btn.disabled = total < need;
+      btn.textContent = total < need ? `🎉 Need ${need} names, only ${total} selected` : `🎉 Assign Secret Identities (${need} players)`;
+    } else if(gameMode === 'friends'){
+      const n = playersConfig.names.length;
+      btn.disabled = n < 2;
+      btn.textContent = n < 2 ? '🤝 Need at least 2 players' : `🤝 Start Assigning Names (${n} players)`;
+    } else {
+      btn.disabled = total < 3;
+      btn.textContent = total < 3 ? '▶ Pick a category to start' : `▶ Start Game (${total} names)`;
+    }
+  }
+
+  function applyModeVisibility(){
+    document.getElementById('categories-panel').style.display = (gameMode === 'friends') ? 'none' : 'block';
+    document.getElementById('custom-box').style.display = (gameMode === 'friends') ? 'none' : 'block';
+    document.getElementById('timer-box').style.display = (gameMode === 'solo' || gameMode === 'turns') ? 'block' : 'none';
+    document.getElementById('players-box').style.display = (gameMode === 'solo') ? 'none' : 'block';
+  }
+
+  document.getElementById('timer-row').addEventListener('click', (e)=>{
+    const pill = e.target.closest('.pill');
+    if(!pill) return;
+    document.querySelectorAll('#timer-row .pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    state.timerDuration = parseInt(pill.dataset.time,10);
+    localStorage.setItem(STORAGE.timer, state.timerDuration);
+  });
+  function syncTimerPills(){
+    document.querySelectorAll('#timer-row .pill').forEach(p=>{
+      p.classList.toggle('active', parseInt(p.dataset.time,10) === state.timerDuration);
+    });
+  }
+
+  document.getElementById('btn-select-all').addEventListener('click', ()=>{
+    const allSelected = Object.keys(state.categories).every(k=>state.selected.has(k));
+    if(allSelected) state.selected.clear();
+    else Object.keys(state.categories).forEach(k=>state.selected.add(k));
+    persistSelection();
+    renderCategoryGrid();
+  });
+
+  document.getElementById('btn-add-custom').addEventListener('click', ()=>{
+    const raw = document.getElementById('custom-input').value;
+    const names = raw.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+    if(!names.length) return;
+    if(!state.categories['custom']) state.categories['custom'] = { key:'custom', label:'My Custom List', icon:'⭐', names:[] };
+    state.categories['custom'].names.push(...names);
+    state.selected.add('custom');
+    localStorage.setItem(STORAGE.custom, JSON.stringify(state.categories['custom'].names));
+    persistSelection();
+    document.getElementById('custom-input').value = '';
+    renderCategoryGrid();
+  });
+
+  document.getElementById('btn-clear-custom').addEventListener('click', ()=>{
+    delete state.categories['custom'];
+    state.selected.delete('custom');
+    localStorage.removeItem(STORAGE.custom);
+    persistSelection();
+    renderCategoryGrid();
+  });
+
+  const soundSwitch = document.getElementById('sound-switch');
+  function syncSoundSwitch(){ soundSwitch.classList.toggle('on', state.soundOn); }
+  soundSwitch.addEventListener('click', ()=>{
+    state.soundOn = !state.soundOn;
+    localStorage.setItem(STORAGE.sound, state.soundOn ? '1':'0');
+    syncSoundSwitch();
+  });
+
+  const motionSwitch = document.getElementById('motion-switch');
+  if(typeof window.DeviceOrientationEvent !== 'undefined'){
+    document.getElementById('motion-row').style.display = 'flex';
+  }
+  motionSwitch.addEventListener('click', ()=>{
+    state.motionOn = !state.motionOn;
+    motionSwitch.classList.toggle('on', state.motionOn);
+  });
+
+  /* ---------------- MODE + PLAYERS SETUP ---------------- */
+  document.getElementById('mode-row').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.mode-btn');
+    if(!btn) return;
+    gameMode = btn.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    applyModeVisibility();
+    updateStartButton();
+  });
+
+  function updatePlayerSummary(){
+    document.getElementById('player-summary').textContent = `👥 ${playersConfig.names.length} players will play`;
+  }
+
+  function renderPlayers(){
+    const box = document.getElementById('player-names');
+    box.innerHTML = playersConfig.names.map((nm,i)=>`
+      <div class="player-row" data-i="${i}">
+        <input type="text" value="${nm.replace(/"/g,'&quot;')}" placeholder="Player ${i+1} name">
+        <button type="button" class="remove-btn" ${playersConfig.names.length<=2?'disabled':''} title="Remove player">✕</button>
+      </div>`).join('');
+    box.querySelectorAll('.player-row').forEach(row=>{
+      const i = parseInt(row.dataset.i,10);
+      row.querySelector('input').addEventListener('input', (e)=>{
+        playersConfig.names[i] = e.target.value.trim() || `Player ${i+1}`;
+      });
+      row.querySelector('.remove-btn').addEventListener('click', ()=>{
+        if(playersConfig.names.length <= 2) return;
+        playersConfig.names.splice(i,1);
+        renderPlayers();
+        updatePlayerSummary();
+        updateStartButton();
+      });
+    });
+    updatePlayerSummary();
+  }
+
+  function addPlayer(name){
+    if(playersConfig.names.length >= 16) return;
+    playersConfig.names.push(name || `Player ${playersConfig.names.length+1}`);
+    renderPlayers();
+    updateStartButton();
+  }
+
+  document.getElementById('btn-add-player').addEventListener('click', ()=>{
+    const input = document.getElementById('new-player-input');
+    addPlayer(input.value.trim());
+    input.value = '';
+    input.focus();
+  });
+  document.getElementById('new-player-input').addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('btn-add-player').click(); }
+  });
+
+  /* ---------------- SCREEN NAV ---------------- */
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  let countdownId = null;
+  function runCountdownThen(callback){
+    if(countdownId) clearInterval(countdownId);
+    showScreen('screen-countdown');
+    let n = 3;
+    const el = document.getElementById('countdown-number');
+    el.textContent = n;
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    playTick(); vibrate(20);
+    countdownId = setInterval(()=>{
+      n--;
+      if(n > 0){
+        el.textContent = n;
+        el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+        playTick(); vibrate(20);
+      } else {
+        clearInterval(countdownId); countdownId = null;
+        callback();
+      }
+    }, 1000);
+  }
+
+  document.getElementById('btn-start').addEventListener('click', ()=>{
+    if(gameMode === 'turns') startWhoFirst();
+    else if(gameMode === 'party') startParty();
+    else if(gameMode === 'friends') startFriendMode();
+    else { ensureAudio(); runCountdownThen(startGame); }
+  });
+  document.getElementById('btn-replay').addEventListener('click', ()=>{ ensureAudio(); runCountdownThen(startGame); });
+  document.getElementById('btn-new-categories').addEventListener('click', ()=>{
+    renderCategoryGrid();
+    showScreen('screen-start');
+  });
+
+  /* ---------------- SOLO / SHARED TIMED ROUND ---------------- */
+  function startGame(){
+    ensureAudio();
+    const pool = buildPool();
+    if(pool.length < 3) return;
+    state.queue = shuffle(pool);
+    state.score = 0;
+    state.correctList = [];
+    state.skippedList = [];
+    state.timeLeft = state.timerDuration;
+    state.flipped = false;
+    document.getElementById('flashcard').classList.remove('flip180');
+    document.getElementById('live-score').textContent = '0';
+    updateTimerUI();
+    showScreen('screen-game');
+    nextCard();
+    if(state.timerId) clearInterval(state.timerId);
+    state.timerId = setInterval(tick, 1000);
+    if(state.motionOn) enableMotion();
+  }
+
+  function tick(){
+    state.timeLeft--;
+    updateTimerUI();
+    if(state.timeLeft <= 3 && state.timeLeft > 0) playTick();
+    if(state.timeLeft <= 0) endGame('time');
+  }
+
+  function updateTimerUI(){
+    const chip = document.getElementById('timer-chip');
+    chip.textContent = state.timeLeft;
+    chip.classList.toggle('warn', state.timeLeft <= 10);
+    const pct = Math.max(0, (state.timeLeft / state.timerDuration) * 100);
+    document.getElementById('timer-fill').style.width = pct + '%';
+  }
+
+  function nextCard(){
+    if(state.queue.length === 0){ endGame('cleared'); return; }
+    state.current = state.queue.shift();
+    document.getElementById('card-name').textContent = state.current.name;
+    document.getElementById('card-cat-badge').textContent = state.current.catIcon + ' ' + state.current.catLabel;
+    document.getElementById('card-avatar').innerHTML = avatarMarkup(state.current.name, state.current.catIcon);
+    document.getElementById('cards-left').textContent = state.queue.length;
+    const card = document.getElementById('flashcard');
+    card.style.transform = state.flipped ? 'rotate(180deg)' : '';
+  }
+
+  function flashFeedback(kind){
+    const overlay = document.getElementById('feedback-overlay');
+    overlay.textContent = kind === 'correct' ? '✅' : '⏭️';
+    overlay.classList.remove('show');
+    void overlay.offsetWidth;
+    overlay.classList.add('show');
+  }
+
+  function markCorrect(){
+    if(!state.current) return;
+    state.score++;
+    state.correctList.push(state.current.name);
+    document.getElementById('live-score').textContent = state.score;
+    flashFeedback('correct'); playCorrect(); vibrate(40);
+    state.current = null;
+    nextCard();
+  }
+  function markSkip(){
+    if(!state.current) return;
+    state.skippedList.push(state.current.name);
+    flashFeedback('skip'); playSkip(); vibrate([30,30,30]);
+    state.current = null;
+    nextCard();
+  }
+
+  document.getElementById('btn-correct').addEventListener('click', markCorrect);
+  document.getElementById('btn-skip').addEventListener('click', markSkip);
+  document.getElementById('btn-flip').addEventListener('click', ()=>{
+    state.flipped = !state.flipped;
+    document.getElementById('flashcard').style.transform = state.flipped ? 'rotate(180deg)' : '';
+  });
+
+  document.addEventListener('keydown', (e)=>{
+    if(!document.getElementById('screen-game').classList.contains('active')) return;
+    if(e.code === 'ArrowRight' || e.code === 'Space'){ e.preventDefault(); markCorrect(); }
+    else if(e.code === 'ArrowLeft'){ e.preventDefault(); markSkip(); }
+  });
+
+  const cardEl = document.getElementById('flashcard');
+  cardEl.addEventListener('touchstart', (e)=>{
+    const t = e.touches[0];
+    state.dragging = true; state.dragStartX = t.clientX; state.dragStartY = t.clientY; state.dragDX = 0;
+  }, {passive:true});
+  cardEl.addEventListener('touchmove', (e)=>{
+    if(!state.dragging) return;
+    const t = e.touches[0];
+    state.dragDX = t.clientX - state.dragStartX;
+    const rot = state.flipped ? 180 : 0;
+    cardEl.style.transform = `rotate(${rot + state.dragDX/15}deg) translateX(${state.dragDX}px)`;
+  }, {passive:true});
+  cardEl.addEventListener('touchend', ()=>{
+    if(!state.dragging) return;
+    state.dragging = false;
+    const dx = state.dragDX;
+    cardEl.style.transform = state.flipped ? 'rotate(180deg)' : '';
+    if(dx > 70) markCorrect();
+    else if(dx < -70) markSkip();
+  });
+
+  /* ---------------- MOTION / TILT ---------------- */
+  function enableMotion(){
+    if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+      DeviceOrientationEvent.requestPermission().then(res=>{ if(res === 'granted') attachOrientation(); }).catch(()=>{});
+    } else {
+      attachOrientation();
+    }
+  }
+  function attachOrientation(){
+    state.orientBaseline = null;
+    state.orientReady = true;
+    window.addEventListener('deviceorientation', handleOrientation);
+  }
+  function detachOrientation(){ window.removeEventListener('deviceorientation', handleOrientation); }
+  function handleOrientation(e){
+    if(!document.getElementById('screen-game').classList.contains('active')) return;
+    if(e.beta === null || e.beta === undefined) return;
+    if(state.orientBaseline === null){ state.orientBaseline = e.beta; return; }
+    const delta = e.beta - state.orientBaseline;
+    if(state.orientReady){
+      if(delta > 28){ state.orientReady = false; markCorrect(); }
+      else if(delta < -28){ state.orientReady = false; markSkip(); }
+    } else if(Math.abs(delta) < 10){
+      state.orientReady = true;
+    }
+  }
+
+  /* ---------------- END OF ROUND ---------------- */
+  function endGame(reason){
+    if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+    detachOrientation();
+
+    if(gameMode === 'turns'){
+      const playerIdx = turnState.order[turnState.idx];
+      turnState.results[playerIdx] = {
+        player: turnState.baseNames[playerIdx],
+        score: state.score,
+        correct: state.correctList.slice(),
+        skipped: state.skippedList.slice()
+      };
+      turnState.idx++;
+      if(turnState.idx < turnState.order.length) showPassTurn();
+      else { renderLeaderboard(); showScreen('screen-leaderboard'); }
+      return;
+    }
+
+    document.getElementById('end-title').textContent = reason === 'cleared' ? 'You Cleared the Deck!' : "Time's Up!";
+    document.getElementById('end-score').textContent = state.score;
+    const prevHigh = getHighScore();
+    const newHigh = Math.max(prevHigh, state.score);
+    localStorage.setItem(STORAGE.highScore, newHigh);
+    document.getElementById('end-highscore').innerHTML = (state.score > prevHigh && prevHigh > 0)
+      ? `🎉 New best score! Previous best: ${prevHigh}`
+      : `🏅 Best score: <b>${newHigh}</b>`;
+    renderHighScore(newHigh);
+
+    document.getElementById('list-correct').innerHTML = state.correctList.length
+      ? state.correctList.map(n=>`<li>${n}</li>`).join('') : '<li style="opacity:.5">none yet</li>';
+    document.getElementById('list-skipped').innerHTML = state.skippedList.length
+      ? state.skippedList.map(n=>`<li>${n}</li>`).join('') : '<li style="opacity:.5">none</li>';
+
+    showScreen('screen-end');
+  }
+
+  /* ---------------- TURNS MODE: WHO GOES FIRST / PASS / LEADERBOARD ---------------- */
+  function startWhoFirst(){
+    turnState.baseNames = playersConfig.names.slice();
+    const list = document.getElementById('whofirst-list');
+    list.innerHTML = turnState.baseNames.map((nm,i)=>
+      `<button class="btn-select" data-i="${i}">${nm} goes first <span class="arrow">➜</span></button>`
+    ).join('');
+    list.querySelectorAll('.btn-select').forEach(b=>{
+      b.addEventListener('click', ()=> beginTurnsFrom(parseInt(b.dataset.i,10)));
+    });
+    document.querySelector('#screen-whofirst .panel-instruction').textContent =
+      `Tap a name to choose the first guesser. (${turnState.baseNames.length} players)`;
+    showScreen('screen-whofirst');
+  }
+
+  document.getElementById('btn-choose-for-us').addEventListener('click', ()=>{
+    beginTurnsFrom(Math.floor(Math.random()*turnState.baseNames.length));
+  });
+  document.getElementById('btn-randomize-turns').addEventListener('click', ()=>{
+    const order = shuffle(Array.from({length: turnState.baseNames.length}, (_,i)=>i));
+    beginTurnsWithOrder(order);
+  });
+  document.getElementById('btn-edit-players').addEventListener('click', ()=> showScreen('screen-start'));
+
+  function beginTurnsFrom(startIdx){
+    const n = turnState.baseNames.length;
+    const order = [];
+    for(let k=0;k<n;k++) order.push((startIdx+k)%n);
+    beginTurnsWithOrder(order);
+  }
+
+  function beginTurnsWithOrder(order){
+    turnState.order = order;
+    turnState.idx = 0;
+    turnState.results = turnState.baseNames.map(nm => ({ player:nm, score:0, correct:[], skipped:[] }));
+    showPassTurn();
+  }
+
+  function showPassTurn(){
+    const playerIdx = turnState.order[turnState.idx];
+    document.getElementById('passturn-name').textContent = turnState.baseNames[playerIdx];
+    document.getElementById('passturn-progress').textContent = `Turn ${turnState.idx+1} of ${turnState.order.length}`;
+    showScreen('screen-passturn');
+  }
+
+  document.getElementById('btn-start-turn').addEventListener('click', ()=>{ ensureAudio(); runCountdownThen(startGame); });
+
+  function renderLeaderboard(){
+    const sorted = turnState.results.slice().sort((a,b)=>b.score-a.score);
+    document.getElementById('leaderboard-list').innerHTML = sorted.map((r,i)=>{
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;
+      return `<div class="lb-row"><span class="lb-rank">${medal}</span><span class="lb-name">${r.player}</span><span class="lb-score">${r.score}</span></div>`;
+    }).join('');
+  }
+
+  document.getElementById('btn-leaderboard-replay').addEventListener('click', startWhoFirst);
+  document.getElementById('btn-leaderboard-menu').addEventListener('click', ()=>{
+    renderCategoryGrid();
+    showScreen('screen-start');
+  });
+
+  /* ---------------- FRIEND MODE (players invent each other's identities) ---------------- */
+  function startFriendMode(){
+    const names = playersConfig.names.slice();
+    if(names.length < 2) return;
+    friendState.names = names;
+    friendState.perm = derangement(names.length);
+    friendState.submitted = new Array(names.length).fill(null);
+    friendState.inputIdx = 0;
+    document.getElementById('friend-gate').style.display = 'block';
+    document.getElementById('friend-type-box').style.display = 'none';
+    renderFriendInputStep();
+    showScreen('screen-friend-input');
+  }
+
+  function renderFriendInputStep(){
+    const i = friendState.inputIdx;
+    const assigner = friendState.names[i];
+    const target = friendState.names[friendState.perm[i]];
+    document.getElementById('friend-input-progress').textContent = `${i+1} of ${friendState.names.length}`;
+    document.getElementById('friend-input-assigner').textContent = assigner;
+    document.getElementById('friend-input-target-hide').textContent = target;
+    document.getElementById('friend-input-target').textContent = target;
+    document.getElementById('friend-name-input').value = '';
+  }
+
+  document.getElementById('btn-friend-ready').addEventListener('click', ()=>{
+    document.getElementById('friend-gate').style.display = 'none';
+    document.getElementById('friend-type-box').style.display = 'block';
+    document.getElementById('friend-name-input').focus();
+  });
+
+  document.getElementById('btn-friend-submit').addEventListener('click', ()=>{
+    const input = document.getElementById('friend-name-input');
+    const val = input.value.trim();
+    if(!val) { input.focus(); return; }
+    friendState.submitted[friendState.perm[friendState.inputIdx]] = val;
+    friendState.inputIdx++;
+    if(friendState.inputIdx >= friendState.names.length){
+      startFriendReveal();
+    } else {
+      document.getElementById('friend-gate').style.display = 'block';
+      document.getElementById('friend-type-box').style.display = 'none';
+      renderFriendInputStep();
+    }
+  });
+
+  function startFriendReveal(){
+    partyState.assignments = friendState.names.map((nm,i)=>({
+      player: nm,
+      item: { name: friendState.submitted[i] || 'Mystery Person', catIcon:'🤝', catLabel:'Friend Pick' }
+    }));
+    partyState.idx = 0;
+    partyState.leftoverPool = []; // Friend Mode names are player-submitted, not drawn from a
+                                   // category pool, so there's nothing to switch in from.
+    showScreen('screen-party-reveal');
+    renderRevealStep();
+  }
+
+  /* ---------------- PARTY MODE (secret identity assignment) ---------------- */
+  function startParty(){
+    ensureAudio();
+    const pool = buildPool();
+    if(pool.length < playersConfig.names.length) return;
+    const shuffled = shuffle(pool);
+    const picks = shuffled.slice(0, playersConfig.names.length);
+    partyState.leftoverPool = shuffled.slice(playersConfig.names.length);
+    partyState.assignments = picks.map((item,i)=>({ player: playersConfig.names[i] || `Player ${i+1}`, item }));
+    partyState.idx = 0;
+    showScreen('screen-party-reveal');
+    renderRevealStep();
+  }
+
+  function renderRevealStep(){
+    const total = partyState.assignments.length;
+    const cur = partyState.assignments[partyState.idx];
+    document.getElementById('reveal-player-label').textContent = cur.player;
+    document.getElementById('reveal-instruction').textContent =
+      `Everyone EXCEPT ${cur.player} should look. Press & hold to reveal, then pass it on!`;
+    document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel;
+    document.getElementById('reveal-name').textContent = cur.item.name;
+    document.getElementById('reveal-avatar').innerHTML = avatarMarkup(cur.item.name, cur.item.catIcon);
+    document.getElementById('reveal-content').classList.remove('shown');
+    renderDots(total, partyState.idx);
+    document.getElementById('btn-reveal-next').textContent = (partyState.idx === total-1) ? 'Finish ✅' : 'Next Player ➜';
+
+    const switchBtn = document.getElementById('btn-switch-identity');
+    const leftover = partyState.leftoverPool.length;
+    switchBtn.disabled = leftover === 0;
+    switchBtn.textContent = leftover > 0 ? `🔀 Switch (${leftover} left)` : '🔀 Switch (none left)';
+  }
+
+  document.getElementById('btn-switch-identity').addEventListener('click', ()=>{
+    if(partyState.leftoverPool.length === 0) return;
+    const cur = partyState.assignments[partyState.idx];
+    partyState.leftoverPool.push(cur.item);
+    const pick = Math.floor(Math.random() * partyState.leftoverPool.length);
+    const newItem = partyState.leftoverPool.splice(pick, 1)[0];
+    partyState.assignments[partyState.idx] = { player: cur.player, item: newItem };
+    renderRevealStep();
+  });
+
+  function renderDots(total, activeIdx){
+    let html = '';
+    for(let i=0;i<total;i++) html += `<span class="${i<activeIdx?'done':''} ${i===activeIdx?'active':''}"></span>`;
+    document.getElementById('reveal-dots').innerHTML = html;
+  }
+
+  const revealCard = document.getElementById('reveal-card');
+  const revealContent = document.getElementById('reveal-content');
+  ['pointerdown','touchstart'].forEach(ev => revealCard.addEventListener(ev, ()=> revealContent.classList.add('shown')));
+  ['pointerup','pointerleave','touchend','touchcancel'].forEach(ev => revealCard.addEventListener(ev, ()=> revealContent.classList.remove('shown')));
+
+  document.getElementById('btn-reveal-next').addEventListener('click', ()=>{
+    partyState.idx++;
+    if(partyState.idx >= partyState.assignments.length){
+      renderAdminList();
+      document.getElementById('admin-list').style.display = 'none';
+      showScreen('screen-party-done');
+    } else {
+      renderRevealStep();
+    }
+  });
+
+  function renderAdminList(){
+    const el = document.getElementById('admin-list');
+    el.innerHTML = partyState.assignments.map(a => `
+      <div class="admin-row">
+        <div class="admin-avatar">${avatarMarkup(a.item.name, a.item.catIcon)}</div>
+        <div>
+          <div class="player-tag">${a.player}</div>
+          <div class="name-blur">${a.item.name}</div>
+        </div>
+      </div>`).join('');
+    el.querySelectorAll('.admin-row').forEach(row=> row.addEventListener('click', ()=> row.classList.toggle('revealed')));
+  }
+
+  document.getElementById('btn-toggle-admin').addEventListener('click', ()=>{
+    const el = document.getElementById('admin-list');
+    const show = el.style.display === 'none';
+    el.style.display = show ? 'block' : 'none';
+    if(show) el.querySelectorAll('.admin-row').forEach(row => row.classList.remove('revealed'));
+  });
+
+  document.getElementById('btn-party-replay').addEventListener('click', startParty);
+  document.getElementById('btn-party-menu').addEventListener('click', ()=>{
+    renderCategoryGrid();
+    showScreen('screen-start');
+  });
+
+  /* ---------------- INIT ---------------- */
+  loadStorage();
+  renderCategoryGrid();
+  syncTimerPills();
+  syncSoundSwitch();
+  renderPlayers();
+  document.querySelector('.mode-btn[data-mode="solo"]').classList.add('active');
+  applyModeVisibility();
+})();
+</script>
+</body>
+</html>
