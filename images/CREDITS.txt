@@ -1096,10 +1096,6 @@ richa-sharma.jpg  —  Richa Sharma
   Source: https://commons.wikimedia.org/wiki/File:RICHA%20SHARMA%2C%20MRS%20INDIA%20INTERNATIONAL'S%20GLOBAL%20AMBASSADOR%20-%20photographed%20by%20Sou%20Boyy%20(Sourendra%20Das).jpg
   License: CC BY-SA 4.0  |  Author: Sou Boyy
 
-karishma-manandhar.jpg  —  Karishma Manandhar
-  Source: https://commons.wikimedia.org/wiki/File:Karishma%20Manandhar.ogg
-  License: CC BY-SA 3.0  |  Author: Krish Dulal
-
 1974-ad.jpg  —  1974 AD
   Source: https://commons.wikimedia.org/wiki/File:Bette%20Davis%2C%20Jim%20Beam%20ad%201974.jpg
   License: Public domain  |  Author: Jim Bean
@@ -1167,10 +1163,6 @@ rakhi-sawant.jpg  —  Rakhi Sawant
 sunny-deol.jpg  —  Sunny Deol
   Source: https://en.wikipedia.org/wiki/Sunny_Deol
   License: CC BY 3.0  |  Author: https://www.bollywoodhungama.com/
-
-sabin-rai.jpg  —  Sabin Rai
-  Source: https://commons.wikimedia.org/wiki/File:Sabin%20Berthelot%20Journal%20d%20un%20voyageur%201879.djvu
-  License: Public domain  |  Author: Sabin Berthelot
 
 nepathya.jpg  —  Nepathya
   Source: https://commons.wikimedia.org/wiki/File:Amrit%20Gurung%20Nepathya%20helsinki2006.jpg
@@ -1399,3 +1391,11 @@ puss-in-boots.jpg  —  Puss in Boots
 grumpy-cat.jpg  —  Grumpy Cat
   Source: https://en.wikipedia.org/wiki/Grumpy_Cat
   License: CC BY-SA 2.0  |  Author: Gage Skidmore from Peoria, AZ, United States of America
+
+mona-lisa.jpg  —  Mona Lisa
+  Source: https://en.wikipedia.org/wiki/Mona_Lisa
+  License: Public domain  |  Author: Leonardo da Vinci
+
+statue-of-liberty.jpg  —  Statue of Liberty
+  Source: https://en.wikipedia.org/wiki/Statue_of_Liberty
+  License: CC0  |  Author: AskALotl

@@ -191,11 +191,27 @@ function isAcceptable(info) {
   return false;
 }
 
+// Commons occasionally serves a non-image file at a URL that otherwise looked like a
+// photo (an Ogg audio clip and a DjVu document both slipped through once, saved as
+// ".jpg" with nothing catching it). Check the actual magic bytes before trusting a
+// download, regardless of what the URL or metadata claimed it was.
+function looksLikeRealImage(buf) {
+  if (buf.length < 12) return false;
+  const b = buf;
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return true; // JPEG
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return true; // PNG
+  if (b.slice(0,4).toString('ascii') === 'RIFF' && b.slice(8,12).toString('ascii') === 'WEBP') return true; // WebP
+  if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return true; // GIF
+  return false;
+}
+
 async function downloadImage(url, destPath) {
   try {
     const res = await fetchWithTimeout(url, 15000);
     if (!res.ok) return false;
-    fs.writeFileSync(destPath, Buffer.from(await res.arrayBuffer()));
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!looksLikeRealImage(buf)) return false;
+    fs.writeFileSync(destPath, buf);
     return true;
   } catch (e) { return false; }
 }
@@ -222,9 +238,14 @@ async function main() {
   // A couple of specific names are deliberately kept on the generated avatar regardless of
   // category, by design (not a rights issue) -- see NO_PHOTO_BY_DESIGN below.
   const NO_PHOTO_BY_DESIGN = new Set(['Adolf Hitler', 'Osama bin Laden', 'Jesus Christ']);
+  // These two have produced a different WRONG match on every retry (Harambe: a cluttered
+  // zoo memorial board, never a clean photo; Keyboard Cat: random unrelated kittens each
+  // time, never the actual famous cat) -- excluded so re-running the fetch doesn't keep
+  // generating new wrong matches that need re-verifying from scratch each time.
+  const UNRELIABLE_SEARCH = new Set(['Harambe', 'Keyboard Cat']);
   const fetchableNames = CATEGORY_DEFS.filter(cat => cat.key !== 'cartoons' && cat.key !== 'desi')
     .reduce((acc, cat) => acc.concat(cat.names), [])
-    .filter(n => !NO_PHOTO_BY_DESIGN.has(n));
+    .filter(n => !NO_PHOTO_BY_DESIGN.has(n) && !UNRELIABLE_SEARCH.has(n));
 
   const log = fs.existsSync(path.join(__dirname, 'fetch_log.json'))
     ? JSON.parse(fs.readFileSync(path.join(__dirname, 'fetch_log.json'), 'utf8'))

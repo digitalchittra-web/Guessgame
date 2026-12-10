@@ -149,7 +149,7 @@
     text-align:center; background:var(--cream); border:3px solid var(--navy); box-shadow:var(--shadow);
     touch-action:none; cursor:grab; }
   .flashcard.flip180{ transform:rotate(180deg); }
-  .avatar{ width:112px; height:112px; border-radius:20px; overflow:hidden; flex-shrink:0; border:2px solid var(--navy); background:#fff; }
+  .avatar{ width:min(62vw, 230px); height:min(62vw, 230px); border-radius:24px; overflow:hidden; flex-shrink:0; border:3px solid var(--navy); background:#fff; }
   .avatar img, .avatar svg{ display:block; width:100%; height:100%; object-fit:cover; }
   .cat-badge{ position:absolute; top:14px; left:14px; background:var(--yellow); border:2px solid var(--navy);
     border-radius:20px; padding:4px 12px; font-size:.72rem; font-weight:800; color:var(--navy); }
@@ -263,7 +263,7 @@
 
     <button class="btn-cta" id="btn-start">▶ Start Game</button>
     <div class="highscore" id="highscore-label"></div>
-    <footer class="credit">345 of 440 names show real photos (credits in images/CREDITS.txt) — everyone else gets an illustrated portrait. Drop your own photo into images/ to override any card.</footer>
+    <footer class="credit">345 of 451 names show real photos (credits in images/CREDITS.txt) — everyone else gets an illustrated portrait. Drop your own photo into images/ to override any card.</footer>
   </div>
 
   <!-- WHO GOES FIRST SCREEN -->
@@ -498,7 +498,7 @@
       "Stephen Hawking","Prithvi Narayan Shah","Gautama Buddha","Bhanu Bhakta Acharya",
       "Adolf Hitler","Kim Jong Un","Donald Trump","Benjamin Netanyahu","Osama bin Laden","Jesus Christ",
       "King Charles III","Queen Camilla","Warren Buffett","Mukesh Ambani","Bernard Arnault","Jack Ma",
-      "Ram","Sita","Hanuman","Ravan","Laxman"
+      "Ram","Sita","Hanuman","Ravan","Laxman","Mona Lisa","Statue of Liberty"
     ]},
     { key:'cartoons', label:'Cartoons & Fiction', icon:'🦸', names:[
       "Mickey Mouse","SpongeBob SquarePants","Batman","Superman","Spider-Man","Harry Potter",
@@ -522,7 +522,9 @@
     { key:'desi', label:'Desi TV & Film', icon:'📺', names:[
       "Baburao (Hera Pheri)","Gabbar Singh","Circuit (Munna Bhai)","Shaktiman",
       "Son Pari","Magic Pencil (Shaka Laka Boom Boom)","Chhote Pandit (Bhool Bhulaiyaa)",
-      "Chhota Don","Crime Master Gogo","Uday Shetty (Welcome)","Majnu Bhai (Welcome)"
+      "Chhota Don","Crime Master Gogo","Uday Shetty (Welcome)","Majnu Bhai (Welcome)",
+      "Mr. India","Krrish","Baadshah","Radhe Mohan (Tere Naam)","Ghajini","Mogambo",
+      "Chulbul Pandey","Chatur (3 Idiots)","Singham"
     ]}
   ];
 
