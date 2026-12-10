@@ -398,7 +398,7 @@
           <div class="avatar" id="reveal-avatar"></div>
           <h2 id="reveal-name">???</h2>
         </div>
-        <div class="hold-hint">👇 press &amp; hold to reveal</div>
+        <div class="hold-hint">👇 tap to reveal</div>
       </div>
     </div>
     <button class="btn-row2" id="btn-switch-identity">🔀 Switch</button>
@@ -1418,7 +1418,7 @@
       }
     } else {
       document.getElementById('reveal-instruction').textContent =
-        `Everyone EXCEPT ${cur.player} should look. Press & hold to reveal, then pass it on!`;
+        `Everyone EXCEPT ${cur.player} should look. Tap to reveal, then pass it on!`;
       document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel;
       document.getElementById('reveal-name').textContent = cur.item.name;
       document.getElementById('reveal-avatar').innerHTML = avatarMarkup(cur.item.name, cur.item.catIcon);
@@ -1457,8 +1457,7 @@
 
   const revealCard = document.getElementById('reveal-card');
   const revealContent = document.getElementById('reveal-content');
-  ['pointerdown','touchstart'].forEach(ev => revealCard.addEventListener(ev, ()=> revealContent.classList.add('shown')));
-  ['pointerup','pointerleave','touchend','touchcancel'].forEach(ev => revealCard.addEventListener(ev, ()=> revealContent.classList.remove('shown')));
+  revealCard.addEventListener('click', ()=> revealContent.classList.add('shown'));
 
   document.getElementById('btn-reveal-next').addEventListener('click', ()=>{
     partyState.idx++;
