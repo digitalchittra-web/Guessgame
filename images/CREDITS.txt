@@ -1403,3 +1403,650 @@ statue-of-liberty.jpg  —  Statue of Liberty
 ganesh.jpg  —  Ganesh
   Source: https://en.wikipedia.org/wiki/Ganesha
   License: Public domain  |  Author: anonymous
+
+the-beatles.jpg  —  The Beatles
+  Source: https://en.wikipedia.org/wiki/The_Beatles
+  License: Public domain  |  Author: Dezo Hoffmann, Distributed by Capitol Records
+
+shakira.jpg  —  Shakira
+  Source: https://en.wikipedia.org/wiki/Shakira
+  License: CC BY-SA 2.0  |  Author: Junta de Andalucía
+
+justin-timberlake.jpg  —  Justin Timberlake
+  Source: https://en.wikipedia.org/wiki/Justin_Timberlake
+  License: CC BY-SA 3.0  |  Author: Gage Skidmore
+
+britney-spears.jpg  —  Britney Spears
+  Source: https://en.wikipedia.org/wiki/Britney_Spears
+  License: CC BY-SA 4.0  |  Author: Glenn Francis
+
+jennifer-lopez.jpg  —  Jennifer Lopez
+  Source: https://en.wikipedia.org/wiki/Jennifer_Lopez
+  License: CC BY 4.0  |  Author: Everwest  |  Commons note: personality
+
+miley-cyrus.jpg  —  Miley Cyrus
+  Source: https://en.wikipedia.org/wiki/Miley_Cyrus
+  License: CC BY 2.0  |  Author: Raphael Pour-Hashemi  |  Commons note: personality
+
+frank-sinatra.jpg  —  Frank Sinatra
+  Source: https://en.wikipedia.org/wiki/Frank_Sinatra
+  License: Public domain  |  Author: Photograph by Capitol Records, per a credit found in the 1959 edition of the International Celebrity Register at page 696. No known source credits an individual photographer.
+
+aretha-franklin.jpg  —  Aretha Franklin
+  Source: https://en.wikipedia.org/wiki/Aretha_Franklin
+  License: Public domain  |  Author: Atlantic Records
+
+(Life time: Published before 1978 without a copyright notice)
+
+tina-turner.jpg  —  Tina Turner
+  Source: https://en.wikipedia.org/wiki/Tina_Turner
+  License: Public domain  |  Author: HBO
+
+cher.jpg  —  Cher
+  Source: https://en.wikipedia.org/wiki/Cher
+  License: CC BY-SA 4.0  |  Author: Raph_PH
+
+janet-jackson.jpg  —  Janet Jackson
+  Source: https://en.wikipedia.org/wiki/Janet_Jackson
+  License: CC BY-SA 4.0  |  Author: Rich Esteban
+
+alicia-keys.jpg  —  Alicia Keys
+  Source: https://en.wikipedia.org/wiki/Alicia_Keys
+  License: CC BY 4.0  |  Author: PhilipRomanoPhoto  |  Commons note: personality
+
+pink.jpg  —  Pink
+  Source: https://en.wikipedia.org/wiki/Pink
+  License: CC BY 2.5  |  Author: Charlesjsharp (talk)Charles J Sharp
+
+christina-aguilera.jpg  —  Christina Aguilera
+  Source: https://en.wikipedia.org/wiki/Christina_Aguilera
+  License: CC BY-SA 2.0  |  Author: nagi usano from Tokyo, Japan
+
+shania-twain.jpg  —  Shania Twain
+  Source: https://en.wikipedia.org/wiki/Shania_Twain
+  License: CC BY 2.0  |  Author: Raph_PH
+
+phil-collins.jpg  —  Phil Collins
+  Source: https://en.wikipedia.org/wiki/Phil_Collins
+  License: CC BY-SA 4.0  |  Author: Will Ireland, Courtesy of Concord
+
+rod-stewart.jpg  —  Rod Stewart
+  Source: https://en.wikipedia.org/wiki/Rod_Stewart
+  License: CC BY-SA 4.0  |  Author: Michael Cohn Photo
+
+bruce-springsteen.jpg  —  Bruce Springsteen
+  Source: https://en.wikipedia.org/wiki/Bruce_Springsteen
+  License: CC BY-SA 4.0  |  Author: Bryan Berlin  |  Commons note: personality
+
+billy-joel.jpg  —  Billy Joel
+  Source: https://en.wikipedia.org/wiki/Billy_Joel
+  License: CC BY 2.0  |  Author: Raph_PH
+
+george-michael.jpg  —  George Michael
+  Source: https://en.wikipedia.org/wiki/George_Michael
+  License: Public domain  |  Author: University of Houston Digital Library
+
+lionel-richie.jpg  —  Lionel Richie
+  Source: https://en.wikipedia.org/wiki/Lionel_Richie
+  License: CC0  |  Author: Shawn Miller/Library of Congress
+
+amy-winehouse.jpg  —  Amy Winehouse
+  Source: https://en.wikipedia.org/wiki/Amy_Winehouse
+  License: CC BY-SA 2.0 fr  |  Author: Rama
+
+queen.jpg  —  Queen
+  Source: https://commons.wikimedia.org/wiki/File:Queen%20Wilhelmina2.jpg
+  License: Public domain  |  Author: George J. Verbeck / After Thérèse Schwartze
+
+coldplay.jpg  —  Coldplay
+  Source: https://en.wikipedia.org/wiki/Coldplay
+  License: CC BY 4.0  |  Author: Raph_PH
+
+the-rolling-stones.jpg  —  The Rolling Stones
+  Source: https://en.wikipedia.org/wiki/The_Rolling_Stones
+  License: CC BY 2.0  |  Author: Raph_PH
+
+metallica.jpg  —  Metallica
+  Source: https://en.wikipedia.org/wiki/Metallica
+  License: CC0  |  Author: Library of Congress Life
+
+pink-floyd.jpg  —  Pink Floyd
+  Source: https://commons.wikimedia.org/wiki/File:Montage%20du%20d%C3%B4me%20Pink%20Floyd%20Dark%20Side%20of%20the%20Moon%20360.jpg
+  License: CC0  |  Author: JeanPaulGRingault
+
+eagles.jpg  —  Eagles
+  Source: https://commons.wikimedia.org/wiki/File:Fighting%20white-tailed%20eagles%20(Haliaeetus%20albicilla)%20(2).jpg
+  License: CC BY-SA 4.0  |  Author: Andreas Weith
+
+nirvana.jpg  —  Nirvana
+  Source: https://en.wikipedia.org/wiki/Nirvana_(band)
+  License: CC BY-SA 2.0  |  Author: P.B. Rage from USA
+
+linkin-park.jpg  —  Linkin Park
+  Source: https://en.wikipedia.org/wiki/Linkin_Park
+  License: CC BY-SA 4.0  |  Author: James Minchin III (rights holder), CeriRoberts (Warner Records representative)
+
+imagine-dragons.jpg  —  Imagine Dragons
+  Source: https://en.wikipedia.org/wiki/Imagine_Dragons
+  License: CC BY-SA 4.0  |  Author: Danazar
+
+maroon-5.jpg  —  Maroon 5
+  Source: https://en.wikipedia.org/wiki/Maroon_5
+  License: CC0  |  Author: Justin Higuchi, Lunchbox LP, Eva Rinaldi, flickr./com/photos/amanda_munoz
+
+one-direction.jpg  —  One Direction
+  Source: https://en.wikipedia.org/wiki/One_Direction
+  License: CC BY-SA 2.0  |  Author: Eva Rinaldi
+
+blackpink.jpg  —  BLACKPINK
+  Source: https://en.wikipedia.org/wiki/Blackpink
+  License: CC BY 3.0  |  Author: K-POPIT 케이팝잇
+
+abba.jpg  —  ABBA
+  Source: https://en.wikipedia.org/wiki/ABBA
+  License: CC BY-SA 3.0 nl  |  Author: AVRO
+
+bon-jovi.jpg  —  Bon Jovi
+  Source: https://en.wikipedia.org/wiki/Bon_Jovi
+  License: CC BY 2.0  |  Author: Mark Kent
+
+guns-n-roses.jpg  —  Guns N' Roses
+  Source: https://en.wikipedia.org/wiki/Guns_N'_Roses
+  License: CC0  |  Author: AxeAdam20
+
+u2.jpg  —  U2
+  Source: https://en.wikipedia.org/wiki/U2
+  License: CC BY 4.0  |  Author: Remy
+
+green-day.jpg  —  Green Day
+  Source: https://en.wikipedia.org/wiki/Green_Day
+  License: CC BY 4.0  |  Author: Raph_PH
+
+red-hot-chili-peppers.jpg  —  Red Hot Chili Peppers
+  Source: https://en.wikipedia.org/wiki/Red_Hot_Chili_Peppers
+  License: CC BY-SA 4.0  |  Author: Kreepin Deth
+
+the-beach-boys.jpg  —  The Beach Boys
+  Source: https://en.wikipedia.org/wiki/The_Beach_Boys
+  License: Public domain  |  Author: Capitol Records
+
+fleetwood-mac.jpg  —  Fleetwood Mac
+  Source: https://en.wikipedia.org/wiki/Fleetwood_Mac
+  License: Public domain  |  Author: Warner Bros. Records
+
+radiohead.jpg  —  Radiohead
+  Source: https://en.wikipedia.org/wiki/Radiohead
+  License: CC BY 4.0  |  Author: Raph_PH
+
+arctic-monkeys.jpg  —  Arctic Monkeys
+  Source: https://en.wikipedia.org/wiki/Arctic_Monkeys
+  License: CC BY 3.0  |  Author: Bill Ebbesen
+
+oasis.jpg  —  Oasis
+  Source: https://en.wikipedia.org/wiki/Oasis
+  License: Public domain  |  Author: NASA
+
+the-police.jpg  —  The Police
+  Source: https://en.wikipedia.org/wiki/The_Police
+  License: Public domain  |  Author: Distributed by A&amp;M Records
+
+bee-gees.jpg  —  Bee Gees
+  Source: https://en.wikipedia.org/wiki/Bee_Gees
+  License: Public domain  |  Author: NBC Television
+
+black-sabbath.jpg  —  Black Sabbath
+  Source: https://en.wikipedia.org/wiki/Black_Sabbath
+  License: Public domain  |  Author: Warner Bros. Records
+
+aerosmith.jpg  —  Aerosmith
+  Source: https://en.wikipedia.org/wiki/Aerosmith
+  License: CC BY-SA 4.0  |  Author: https://www.flickr.com/photos/daigooliva/
+https://www.flickr.com/photos/c32/
+https://www.flickr.com/photos/edvill/
+https://www.flickr.com/people/photo_grafitti/
+https://www.flickr.com/photos/c32/
+
+scorpions.jpg  —  Scorpions
+  Source: https://commons.wikimedia.org/wiki/File:Scorpions%20in%20Kavarna%202010.JPG
+  License: CC BY-SA 4.0  |  Author: Stolz
+
+iron-maiden.jpg  —  Iron Maiden
+  Source: https://en.wikipedia.org/wiki/Iron_Maiden
+  License: CC BY-SA 2.0  |  Author: File:Steve Harris 521.jpg: adels
+File:Davemurray.jpg: adels
+File:Adrian Smith Iron Maiden Newcastle.jpg: Mike Lawrence
+File:Iron Maiden en Costa Rica Bruce.jpg: adels
+File:Nicko McBrain 2.jpg: adels
+File:Janick Gers @ Bluesfest July 6 2010.jpg: Scott Penner
+
+def-leppard.jpg  —  Def Leppard
+  Source: https://en.wikipedia.org/wiki/Def_Leppard
+  License: CC BY-SA 4.0  |  Author: Kevin Nixon
+
+the-who.jpg  —  The Who
+  Source: https://en.wikipedia.org/wiki/The_Who
+  License: CC BY-SA 3.0  |  Author: Jim Summaria  |  Commons note: personality
+
+deep-purple.jpg  —  Deep Purple
+  Source: https://en.wikipedia.org/wiki/Deep_Purple
+  License: Public domain  |  Author: Warner Bros. Records
+
+the-doors.jpg  —  The Doors
+  Source: https://en.wikipedia.org/wiki/The_Doors
+  License: Public domain  |  Author: Joel Brodsky; Distributed by Agency for the Performing Arts (APA)
+
+creedence-clearwater-revival.jpg  —  Creedence Clearwater Revival
+  Source: https://en.wikipedia.org/wiki/Creedence_Clearwater_Revival
+  License: Public domain  |  Author: Fantasy Records
+
+foo-fighters.jpg  —  Foo Fighters
+  Source: https://en.wikipedia.org/wiki/Foo_Fighters
+  License: CC BY 2.0  |  Author: Raph_PH
+
+the-cranberries.jpg  —  The Cranberries
+  Source: https://en.wikipedia.org/wiki/The_Cranberries
+  License: CC BY 3.0  |  Author: Poudou99
+
+evanescence.jpg  —  Evanescence
+  Source: https://en.wikipedia.org/wiki/Evanescence
+  License: CC BY-SA 4.0  |  Author: Andreas Lawen [Fotandi]  |  Commons note: personality
+
+system-of-a-down.jpg  —  System of a Down
+  Source: https://en.wikipedia.org/wiki/System_of_a_Down
+  License: CC0  |  Author: Californipedia
+
+the-black-eyed-peas.jpg  —  The Black Eyed Peas
+  Source: https://en.wikipedia.org/wiki/Black_Eyed_Peas
+  License: CC BY-SA 2.0  |  Author: nicolas genin from Paris, France
+
+gorillaz.jpg  —  Gorillaz
+  Source: https://commons.wikimedia.org/wiki/File:Gorillaz%2C%20Brixton%20Academy%2C%20London%20(34377484273).jpg
+  License: CC BY 2.0  |  Author: Drew de F Fawkes
+
+the-chainsmokers.jpg  —  The Chainsmokers
+  Source: https://en.wikipedia.org/wiki/The_Chainsmokers
+  License: CC BY 2.0  |  Author: TechCrunch
+
+onerepublic.jpg  —  OneRepublic
+  Source: https://en.wikipedia.org/wiki/OneRepublic
+  License: CC BY-SA 4.0  |  Author: Keenman76
+
+twenty-one-pilots.jpg  —  Twenty One Pilots
+  Source: https://en.wikipedia.org/wiki/Twenty_One_Pilots
+  License: CC0  |  Author: Nnunghi
+
+backstreet-boys.jpg  —  Backstreet Boys
+  Source: https://en.wikipedia.org/wiki/Backstreet_Boys
+  License: CC BY-SA 4.0  |  Author: Toglenn
+
+nsync.jpg  —  NSYNC
+  Source: https://commons.wikimedia.org/wiki/File:NSYNC.jpg
+  License: CC0  |  Author: Gage Skidmore, Christopher Peterson, LuckyPineapple, Super Festivals, Toglenn
+
+spice-girls.jpg  —  Spice Girls
+  Source: https://en.wikipedia.org/wiki/Spice_Girls
+  License: Public domain  |  Author: Ezekiel.
+
+westlife.jpg  —  Westlife
+  Source: https://en.wikipedia.org/wiki/Westlife
+  License: CC BY 3.0  |  Author: Warner Music New Zealand
+
+the-killers.jpg  —  The Killers
+  Source: https://en.wikipedia.org/wiki/The_Killers
+  License: CC BY 2.0  |  Author: Raph_PH
+
+tupac-shakur.jpg  —  Tupac Shakur
+  Source: https://en.wikipedia.org/wiki/Tupac_Shakur
+  License: Public domain  |  Author: Unknown authorUnknown author
+
+snoop-dogg.jpg  —  Snoop Dogg
+  Source: https://en.wikipedia.org/wiki/Snoop_Dogg
+  License: CC BY 2.0  |  Author: Diego Serrano
+
+50-cent.jpg  —  50 Cent
+  Source: https://en.wikipedia.org/wiki/50_Cent
+  License: Public domain  |  Author: Senior Airman Nia Jacobs
+
+lil-wayne.jpg  —  Lil Wayne
+  Source: https://en.wikipedia.org/wiki/Lil_Wayne
+  License: CC BY-SA 2.0  |  Author: Megan Elice Meadows
+
+kendrick-lamar.jpg  —  Kendrick Lamar
+  Source: https://en.wikipedia.org/wiki/Kendrick_Lamar
+  License: CC BY 4.0  |  Author: Raph_PH
+
+nas.jpg  —  Nas
+  Source: https://en.wikipedia.org/wiki/Nas
+  License: CC BY-SA 2.0  |  Author: All-Pro Reels
+
+dr-dre.jpg  —  Dr. Dre
+  Source: https://en.wikipedia.org/wiki/Dr._Dre
+  License: Public domain  |  Author: Respective commons pages (reuploaded as SVG)
+
+ice-cube.jpg  —  Ice Cube
+  Source: https://en.wikipedia.org/wiki/Ice_Cube
+  License: CC BY 3.0  |  Author: MILLION DOLLAZ WORTH OF GAME  |  Commons note: personality
+
+ll-cool-j.jpg  —  LL Cool J
+  Source: https://en.wikipedia.org/wiki/LL_Cool_J
+  License: CC BY-SA 4.0  |  Author: Colleen Sturtevant
+
+missy-elliott.jpg  —  Missy Elliott
+  Source: https://en.wikipedia.org/wiki/Missy_Elliott
+  License: CC BY-SA 4.0  |  Author: Atlantic Records
+
+pitbull.jpg  —  Pitbull
+  Source: https://commons.wikimedia.org/wiki/File:Pitbull%2C%202012%20(2).jpg
+  License: CC BY-SA 2.0  |  Author: Eva Rinaldi
+
+akon.jpg  —  Akon
+  Source: https://en.wikipedia.org/wiki/Akon
+  License: CC BY 2.0  |  Author: Collision Conf
+
+j-cole.jpg  —  J. Cole
+  Source: https://en.wikipedia.org/wiki/J._Cole
+  License: CC BY 3.0  |  Author: HOTSPOTATL
+
+doja-cat.jpg  —  Doja Cat
+  Source: https://en.wikipedia.org/wiki/Doja_Cat
+  License: CC BY-SA 3.0  |  Author: Nate the Director
+
+megan-thee-stallion.jpg  —  Megan Thee Stallion
+  Source: https://en.wikipedia.org/wiki/Megan_Thee_Stallion
+  License: CC BY 3.0  |  Author: Adweek
+
+lil-baby.jpg  —  Lil Baby
+  Source: https://en.wikipedia.org/wiki/Lil_Baby
+  License: CC BY 3.0  |  Author: MILLION DOLLAZ WORTH OF GAME  |  Commons note: personality
+
+childish-gambino.jpg  —  Childish Gambino
+  Source: https://commons.wikimedia.org/wiki/File:Childish%20Gambino%20on%20The%20New%20World%20Tour%202024%2001.jpg
+  License: CC BY-SA 4.0  |  Author: Emma
+
+bad-bunny.jpg  —  Bad Bunny
+  Source: https://en.wikipedia.org/wiki/Bad_Bunny
+  License: CC BY-SA 4.0  |  Author: Toglenn
+
+j-balvin.jpg  —  J Balvin
+  Source: https://en.wikipedia.org/wiki/J_Balvin
+  License: CC BY 3.0  |  Author: Jeff Pinilla
+
+karol-g.jpg  —  Karol G
+  Source: https://en.wikipedia.org/wiki/Karol_G
+  License: CC BY-SA 2.0  |  Author: Junta de Andalucía
+
+daddy-yankee.jpg  —  Daddy Yankee
+  Source: https://en.wikipedia.org/wiki/Daddy_Yankee
+  License: CC BY-SA 4.0  |  Author: Jorge Jaramillo  |  Commons note: personality
+
+enrique-iglesias.jpg  —  Enrique Iglesias
+  Source: https://en.wikipedia.org/wiki/Enrique_Iglesias
+  License: CC BY-SA 2.0  |  Author: Eva Rinaldi  |  Commons note: personality
+
+ricky-martin.jpg  —  Ricky Martin
+  Source: https://en.wikipedia.org/wiki/Ricky_Martin
+  License: CC BY-SA 4.0  |  Author: Harald Krichel  |  Commons note: personality
+
+luis-fonsi.jpg  —  Luis Fonsi
+  Source: https://en.wikipedia.org/wiki/Luis_Fonsi
+  License: CC BY-SA 4.0  |  Author: Nicolas Lacoste. Daniela Girón. Luis Fonsi. 💍💋👩‍❤️‍💋‍👨🥰
+
+maluma.jpg  —  Maluma
+  Source: https://en.wikipedia.org/wiki/Maluma
+  License: CC BY-SA 2.0  |  Author: Junta de Andalucía
+
+ozuna.jpg  —  Ozuna
+  Source: https://en.wikipedia.org/wiki/Ozuna
+  License: CC BY-SA 4.0  |  Author: Sony Music Entertainment Sweden via Mynewsdesk
+
+marc-anthony.jpg  —  Marc Anthony
+  Source: https://en.wikipedia.org/wiki/Marc_Anthony
+  License: CC BY 3.0  |  Author: Tony Dandrades
+
+romeo-santos.jpg  —  Romeo Santos
+  Source: https://en.wikipedia.org/wiki/Romeo_Santos
+  License: CC BY-SA 2.0  |  Author: Fernando Navarro Urrutia
+
+gloria-estefan.jpg  —  Gloria Estefan
+  Source: https://en.wikipedia.org/wiki/Gloria_Estefan
+  License: Public domain  |  Author: U.S. State Department
+
+julio-iglesias.jpg  —  Julio Iglesias
+  Source: https://en.wikipedia.org/wiki/Julio_Iglesias
+  License: CC0  |  Author: Alejandro Vilar  |  Commons note: personality
+
+juanes.jpg  —  Juanes
+  Source: https://en.wikipedia.org/wiki/Juanes
+  License: CC BY-SA 2.0  |  Author: Junta de Andalucía
+
+carlos-santana.jpg  —  Carlos Santana
+  Source: https://en.wikipedia.org/wiki/Carlos_Santana
+  License: CC BY-SA 2.0  |  Author: Eva Rinaldi
+
+anitta.jpg  —  Anitta
+  Source: https://en.wikipedia.org/wiki/Anitta_(singer)
+  License: CC BY-SA 4.0  |  Author: Jorge Jaramillo  |  Commons note: personality
+
+don-omar.jpg  —  Don Omar
+  Source: https://en.wikipedia.org/wiki/Don_Omar
+  License: CC BY 3.0  |  Author: Daddy Yankee
+
+alejandro-sanz.jpg  —  Alejandro Sanz
+  Source: https://en.wikipedia.org/wiki/Alejandro_Sanz
+  License: CC BY-SA 4.0  |  Author: Pedro J Pacheco
+
+camila-cabello.jpg  —  Camila Cabello
+  Source: https://en.wikipedia.org/wiki/Camila_Cabello
+  License: CC BY-SA 4.0  |  Author: Jorge Jaramillo  |  Commons note: personality
+
+becky-g.jpg  —  Becky G
+  Source: https://en.wikipedia.org/wiki/Becky_G
+  License: CC BY 3.0  |  Author: Shan BOODY
+
+nicky-jam.jpg  —  Nicky Jam
+  Source: https://en.wikipedia.org/wiki/Nicky_Jam
+  License: CC BY-SA 4.0  |  Author: Emmanuel1152
+
+peso-pluma.jpg  —  Peso Pluma
+  Source: https://en.wikipedia.org/wiki/Peso_Pluma
+  License: CC BY 3.0  |  Author: Villa Records México
+
+arijit-singh.jpg  —  Arijit Singh
+  Source: https://en.wikipedia.org/wiki/Arijit_Singh
+  License: CC0  |  Author: Monit2004
+
+atif-aslam.jpg  —  Atif Aslam
+  Source: https://en.wikipedia.org/wiki/Atif_Aslam
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+lata-mangeshkar.jpg  —  Lata Mangeshkar
+  Source: https://en.wikipedia.org/wiki/Lata_Mangeshkar
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+kishore-kumar.jpg  —  Kishore Kumar
+  Source: https://en.wikipedia.org/wiki/Kishore_Kumar
+  License: GODL-India  |  Author: India Post, Government of India
+
+mohammed-rafi.jpg  —  Mohammed Rafi
+  Source: https://en.wikipedia.org/wiki/Mohammed_Rafi
+  License: GODL-India  |  Author: India Post, Government of India
+
+asha-bhosle.jpg  —  Asha Bhosle
+  Source: https://en.wikipedia.org/wiki/Asha_Bhosle
+  License: CC BY-SA 4.0  |  Author: Firoze Edassery
+
+udit-narayan.jpg  —  Udit Narayan
+  Source: https://en.wikipedia.org/wiki/Udit_Narayan
+  License: CC BY-SA 3.0  |  Author: Bollywood Hungama
+
+diljit-dosanjh.jpg  —  Diljit Dosanjh
+  Source: https://en.wikipedia.org/wiki/Diljit_Dosanjh
+  License: GODL-India  |  Author: Prime Minister's Office
+
+sidhu-moose-wala.jpg  —  Sidhu Moose Wala
+  Source: https://en.wikipedia.org/wiki/Sidhu_Moose_Wala
+  License: CC BY-SA 4.0  |  Author: Shekha Gill
+
+karan-aujla.jpg  —  Karan Aujla
+  Source: https://en.wikipedia.org/wiki/Karan_Aujla
+  License: CC BY-SA 4.0  |  Author: Geetandimachine
+
+ap-dhillon.jpg  —  AP Dhillon
+  Source: https://en.wikipedia.org/wiki/AP_Dhillon
+  License: CC BY-SA 4.0  |  Author: Deeozzz
+
+yo-yo-honey-singh.jpg  —  Yo Yo Honey Singh
+  Source: https://en.wikipedia.org/wiki/Yo_Yo_Honey_Singh
+  License: CC BY 2.0  |  Author: Laura Lee Dooley
+
+badshah.jpg  —  Badshah
+  Source: https://en.wikipedia.org/wiki/Badshah_(rapper)
+  License: CC BY 3.0  |  Author: MIrchi Plus or its parent organizations
+
+rahat-fateh-ali-khan.jpg  —  Rahat Fateh Ali Khan
+  Source: https://en.wikipedia.org/wiki/Rahat_Fateh_Ali_Khan
+  License: Public domain  |  Author: Press Information Department
+
+nusrat-fateh-ali-khan.jpg  —  Nusrat Fateh Ali Khan
+  Source: https://en.wikipedia.org/wiki/Nusrat_Fateh_Ali_Khan
+  License: CC BY 2.0  |  Author: Thomas Rome
+
+kumar-sanu.jpg  —  Kumar Sanu
+  Source: https://en.wikipedia.org/wiki/Kumar_Sanu
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+neha-kakkar.jpg  —  Neha Kakkar
+  Source: https://en.wikipedia.org/wiki/Neha_Kakkar
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+sunidhi-chauhan.jpg  —  Sunidhi Chauhan
+  Source: https://en.wikipedia.org/wiki/Sunidhi_Chauhan
+  License: CC BY 4.0  |  Author: GaiusAugustine
+
+pritam.jpg  —  Pritam
+  Source: https://commons.wikimedia.org/wiki/File:Khairdeen%20urf%20Pritam%2C%20Black%20and%20White.jpg
+  License: CC BY-SA 4.0  |  Author: Satdeep Gill  |  Commons note: personality
+
+jubin-nautiyal.jpg  —  Jubin Nautiyal
+  Source: https://en.wikipedia.org/wiki/Jubin_Nautiyal
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+shankar-mahadevan.jpg  —  Shankar Mahadevan
+  Source: https://en.wikipedia.org/wiki/Shankar_Mahadevan
+  License: CC BY 3.0  |  Author: Bollywood Hungama
+
+jungkook.jpg  —  Jungkook
+  Source: https://commons.wikimedia.org/wiki/File:Jeon%20Jungkook%20at%20the%20White%20House%2C%2031%20May%202022.jpg
+  License: Public domain  |  Author: The White House
+
+lisa.jpg  —  Lisa
+  Source: https://commons.wikimedia.org/wiki/File:Mona%20Lisa%2C%20by%20Leonardo%20da%20Vinci%2C%20from%20C2RMF%20retouched.jpg
+  License: Public domain  |  Author: Leonardo da Vinci
+
+psy.jpg  —  PSY
+  Source: https://commons.wikimedia.org/wiki/File:Anjuna%20Beach%2C%20Goa%2C%20India%2C%20Legendary%20Curlies%20beach%20shack.jpg
+  License: CC BY 4.0  |  Author: Vyacheslav Argenberg
+
+iu.jpg  —  IU
+  Source: https://en.wikipedia.org/wiki/IU_(entertainer)
+  License: CC BY 4.0  |  Author: 티비텐  |  Commons note: personality
+
+david-guetta.jpg  —  David Guetta
+  Source: https://en.wikipedia.org/wiki/David_Guetta
+  License: CC BY-SA 2.0  |  Author: Junta de Andalucía
+
+calvin-harris.jpg  —  Calvin Harris
+  Source: https://en.wikipedia.org/wiki/Calvin_Harris
+  License: CC BY 3.0  |  Author: Sony BMG
+
+avicii.jpg  —  Avicii
+  Source: https://en.wikipedia.org/wiki/Avicii
+  License: CC BY 3.0  |  Author: The Perfect World Foundation
+
+alan-walker.jpg  —  Alan Walker
+  Source: https://en.wikipedia.org/wiki/Alan_Walker
+  License: Public domain  |  Author: AMERICAN PATRIOT NEWS
+
+marshmello.jpg  —  Marshmello
+  Source: https://en.wikipedia.org/wiki/Marshmello
+  License: CC BY-SA 3.0  |  Author: Stefan Brending (2eight)  |  Commons note: personality
+
+martin-garrix.jpg  —  Martin Garrix
+  Source: https://en.wikipedia.org/wiki/Martin_Garrix
+  License: CC BY-SA 4.0  |  Author: SandraMicova
+
+dj-snake.jpg  —  DJ Snake
+  Source: https://en.wikipedia.org/wiki/DJ_Snake
+  License: CC BY-SA 4.0  |  Author: Arno Partissimo
+
+zayn-malik.jpg  —  Zayn Malik
+  Source: https://en.wikipedia.org/wiki/Zayn_Malik
+  License: CC BY-SA 3.0  |  Author: First Access Entertainment
+
+sam-smith.jpg  —  Sam Smith
+  Source: https://en.wikipedia.org/wiki/Sam_Smith
+  License: CC BY-SA 4.0  |  Author: PhilipRomanoPhoto  |  Commons note: personality
+
+lana-del-rey.jpg  —  Lana Del Rey
+  Source: https://en.wikipedia.org/wiki/Lana_Del_Rey
+  License: CC BY 2.0  |  Author: Raph_PH
+
+sia.jpg  —  Sia
+  Source: https://en.wikipedia.org/wiki/Sia
+  License: CC BY-SA 2.0  |  Author: Sia performing at The Parish (a music venue) during SxSW in Austin, 2006
+
+halsey.jpg  —  Halsey
+  Source: https://en.wikipedia.org/wiki/William_Halsey_Jr.
+  License: Public domain  |  Author: Official U.S. Navy photograph #80-G-K-15137, now in the National Archives collection
+
+charlie-puth.jpg  —  Charlie Puth
+  Source: https://en.wikipedia.org/wiki/Charlie_Puth
+  License: CC BY-SA 4.0  |  Author: Juan J. Carlos
+
+john-legend.jpg  —  John Legend
+  Source: https://en.wikipedia.org/wiki/John_Legend
+  License: CC BY-SA 4.0  |  Author: PhilipRomanoPhoto  |  Commons note: personality
+
+jason-derulo.jpg  —  Jason Derulo
+  Source: https://en.wikipedia.org/wiki/Jason_Derulo
+  License: CC BY-SA 4.0  |  Author: Amy Martin Photography
+
+usher.jpg  —  Usher
+  Source: https://en.wikipedia.org/wiki/Usher_(musician)
+  License: Public domain  |  Author: US Embassy Italy
+
+chris-brown.jpg  —  Chris Brown
+  Source: https://en.wikipedia.org/wiki/Chris_Brown
+  License: CC BY 4.0  |  Author: B.a.B swag
+
+jennifer-hudson.jpg  —  Jennifer Hudson
+  Source: https://en.wikipedia.org/wiki/Jennifer_Hudson
+  License: CC BY-SA 4.0  |  Author: Kolby Ari  |  Commons note: personality
+
+nana-patekar.jpg  —  Nana Patekar
+  Source: https://en.wikipedia.org/wiki/Nana_Patekar
+  License: CC BY 3.0  |  Author: https://www.bollywoodhungama.com/
+
+suniel-shetty.jpg  —  Suniel Shetty
+  Source: https://en.wikipedia.org/wiki/Suniel_Shetty
+  License: GODL-India  |  Author: Ministry of Youth Affairs and Sports
+
+adolf-hitler.jpg  —  Adolf Hitler
+  Source: https://commons.wikimedia.org/wiki/File:Signed%20Photograph%20of%20Adolf%20Hitler%20and%20His%20Best%20Wishes%20for%20Reza%20Shah%20Pahlavi%20-%20Sahebgharanie%20Palace%20-%20Niavaran%20Palace.JPG
+  License: Public domain  |  Author: Truth Seeker (fawiki)
+
+osama-bin-laden.jpg  —  Osama bin Laden
+  Source: https://commons.wikimedia.org/wiki/File:Visitas%20201105%20Osama%20bin%20Laden%20(es).png
+  License: GFDL  |  Author: Invadinado
+
+kichkandi.jpg  —  Kichkandi
+  Source: https://commons.wikimedia.org/wiki/File:Kichkandi.jpg
+  License: CC BY-SA 4.0  |  Author: Laluvatte
+
+christopher-columbus.jpg  —  Christopher Columbus
+  Source: https://en.wikipedia.org/wiki/Christopher_Columbus
+  License: Public domain  |  Author: Sebastiano del Piombo
+
+jeffrey-epstein.jpg  —  Jeffrey Epstein
+  Source: https://en.wikipedia.org/wiki/Jeffrey_Epstein
+  License: Public domain  |  Author: U.S. Virgin Islands, Department of Justice

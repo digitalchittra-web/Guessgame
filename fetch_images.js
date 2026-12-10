@@ -235,9 +235,9 @@ async function main() {
   // already recorded in fetch_log.json's "ok" list; Sherlock Holmes, Puss in Boots,
   // Aladdin, and Peter Pan were added as a one-off after manually confirming each is a
   // genuinely public-domain 19th/early-20th-century illustration of the character.
-  // A couple of specific names are deliberately kept on the generated avatar regardless of
-  // category, by design (not a rights issue) -- see NO_PHOTO_BY_DESIGN below.
-  const NO_PHOTO_BY_DESIGN = new Set(['Adolf Hitler', 'Osama bin Laden', 'Jesus Christ']);
+  // Jesus Christ stays on the generated avatar for a factual reason, not a taste call --
+  // no authentic photograph exists (predates photography).
+  const NO_PHOTO_BY_DESIGN = new Set(['Jesus Christ']);
   // These two have produced a different WRONG match on every retry (Harambe: a cluttered
   // zoo memorial board, never a clean photo; Keyboard Cat: random unrelated kittens each
   // time, never the actual famous cat) -- excluded so re-running the fetch doesn't keep

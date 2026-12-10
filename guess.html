@@ -87,6 +87,9 @@
   #friend-name-input{ width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
     color:var(--navy); padding:14px; font-size:1.05rem; font-family:inherit; font-weight:700; text-align:center; }
 
+  #quiz-boss-input{ width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
+    color:var(--navy); padding:9px 12px; font-size:.86rem; font-family:inherit; font-weight:600; }
+
   textarea{ width:100%; background:var(--cream-soft); border:2px solid var(--navy); border-radius:10px;
     color:var(--navy); padding:10px; font-size:.84rem; resize:vertical; min-height:50px; font-family:inherit; }
   .row{ display:flex; gap:8px; margin-top:8px; }
@@ -227,6 +230,30 @@
   .lb-name{ flex:1; }
   .lb-score{ font-weight:800; color:var(--blue); }
 
+  .quiz-counter{ text-align:center; color:#fff; font-weight:800; font-size:.8rem; text-transform:uppercase;
+    letter-spacing:.5px; margin-bottom:10px; opacity:.9; }
+  .quiz-card{ background:var(--cream); border:3px solid var(--navy); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:26px 20px; margin-bottom:16px; min-height:120px;
+    display:flex; align-items:center; justify-content:center; }
+  .quiz-question-text{ font-size:1.25rem; font-weight:800; text-align:center; line-height:1.35; color:var(--navy); }
+  .quiz-answer-wrap{ text-align:center; margin:-6px 0 18px; }
+  .quiz-answer-box{ display:none; background:var(--cream-soft); border:2px dashed var(--navy); border-radius:10px;
+    padding:12px 14px; margin-top:10px; font-weight:700; color:var(--blue); }
+  .quiz-answer-box.shown{ display:block; }
+  .quiz-scoreboard{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+  .quiz-player-row{ background:var(--cream); border:2px solid var(--navy); border-radius:12px;
+    padding:10px 12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .quiz-player-name{ font-weight:800; color:var(--navy); flex:1; min-width:80px; }
+  .quiz-player-total{ font-weight:800; color:var(--blue); font-size:1.1rem; min-width:34px; text-align:right; }
+  .quiz-score-btns{ display:flex; gap:6px; width:100%; }
+  .qbtn{ flex:1; border:2px solid var(--navy); border-radius:8px; padding:8px 0; font-weight:800;
+    font-size:.82rem; font-family:inherit; cursor:pointer; background:var(--cream-soft); color:var(--navy); }
+  .qbtn:active{ transform:translate(1px,1px); }
+  .qbtn-plus1.active{ background:var(--green); color:#fff; }
+  .qbtn-minus1.active{ background:var(--yellow); color:var(--navy); }
+  .qbtn-minus2.active{ background:var(--red); color:#fff; }
+  .qbtn-clear{ flex:.7; }
+
   footer.credit{ text-align:center; font-size:.68rem; color:rgba(255,255,255,.7); margin-top:14px; font-weight:600; }
 </style>
 </head>
@@ -250,6 +277,7 @@
         <div class="mode-btn" data-mode="party">🎉 Party</div>
         <div class="mode-btn" data-mode="friends">🤝 Friends</div>
         <div class="mode-btn" data-mode="imposter">🕵️ Imposter</div>
+        <div class="mode-btn" data-mode="quiz">🧠 Quiz</div>
       </div>
 
       <div id="timer-box">
@@ -270,6 +298,12 @@
           <input type="text" id="new-player-input" placeholder="Type a player's name...">
           <button class="btn btn-small" id="btn-add-player" type="button">+ Add Player</button>
         </div>
+      </div>
+
+      <div id="quiz-box" style="display:none; margin-top:16px;">
+        <div class="panel-label">Boss of the Game</div>
+        <input type="text" id="quiz-boss-input" placeholder="Boss's name..." value="Boss">
+        <p class="panel-instruction" style="margin:10px 0 0;">The Boss reads each question out loud and taps the score buttons to award or deduct points once the group answers.</p>
       </div>
 
       <div id="custom-box" style="margin-top:16px;">
@@ -293,7 +327,7 @@
 
     <button class="btn-cta" id="btn-start">▶ Start Game</button>
     <div class="highscore" id="highscore-label"></div>
-    <footer class="credit">346 of 451 names show real photos (credits in images/CREDITS.txt) — everyone else gets an illustrated portrait. Drop your own photo into images/ to override any card.</footer>
+    <footer class="credit">505 of 615 names show real photos (credits in images/CREDITS.txt) — everyone else gets an illustrated portrait. Drop your own photo into images/ to override any card.</footer>
   </div>
 
   <!-- WHO GOES FIRST SCREEN -->
@@ -472,6 +506,33 @@
     <button class="btn-row2" id="btn-imposter-menu" style="margin-top:10px;">⬅ Back to Menu</button>
   </div>
 
+  <!-- QUIZ MODE: QUESTION SCREEN -->
+  <div class="screen" id="screen-quiz-question">
+    <h1 class="page-title">🧠 Quiz Night</h1>
+    <div class="quiz-counter" id="quiz-counter">Question 1 — Boss: Boss</div>
+    <div class="quiz-card">
+      <div class="quiz-question-text" id="quiz-question-text">Question text goes here?</div>
+    </div>
+    <div class="quiz-answer-wrap">
+      <button class="btn btn-small" id="btn-quiz-reveal">👁 Show Answer (Boss only)</button>
+      <div class="quiz-answer-box" id="quiz-answer-box"></div>
+    </div>
+    <div class="quiz-scoreboard" id="quiz-scoreboard"></div>
+    <button class="btn-cta" id="btn-quiz-next">Next Question ➜</button>
+    <button class="btn-row2" id="btn-quiz-end" style="margin-top:10px;">🏁 End Quiz &amp; Tally Scores</button>
+  </div>
+
+  <!-- QUIZ MODE: FINAL TALLY SCREEN -->
+  <div class="screen" id="screen-quiz-done">
+    <h1 class="page-title">🏆 Quiz Results</h1>
+    <div class="panel">
+      <p class="panel-instruction" id="quiz-tally-sub" style="text-align:center;"></p>
+      <div id="quiz-tally-list"></div>
+    </div>
+    <button class="btn-cta" id="btn-quiz-replay">🔁 New Quiz (same players)</button>
+    <button class="btn-row2" id="btn-quiz-menu" style="margin-top:10px;">⬅ Back to Menu</button>
+  </div>
+
 </div>
 
 <script>
@@ -507,7 +568,8 @@
       "Preity Zinta","Rani Mukerji","Bipasha Basu","John Abraham","Abhishek Bachchan",
       "Emraan Hashmi","Himesh Reshammiya","Shreya Ghoshal","Sonu Nigam","KK","Mallika Sherawat",
       "Esha Deol","Amrita Rao","Rakhi Sawant","Sunny Deol",
-      "Johnny Lever","Rajpal Yadav","Kader Khan","Paresh Rawal","Boman Irani","Arshad Warsi"
+      "Johnny Lever","Rajpal Yadav","Kader Khan","Paresh Rawal","Boman Irani","Arshad Warsi",
+      "Nana Patekar","Suniel Shetty"
     ]},
     { key:'nepali', label:'Nepali Stars', icon:'🏔️', names:[
       "Rajesh Hamal","Nikhil Upreti","Dayahang Rai","Deepa Shree Niraula","Paul Shah","Anmol K.C.",
@@ -531,7 +593,32 @@
       "BTS","Selena Gomez","Post Malone","Kanye West","Eminem","Jay-Z","Whitney Houston",
       "Celine Dion","Stevie Wonder","Bob Marley","John Lennon","Paul McCartney","Prince",
       "David Bowie","Mariah Carey","Cardi B","Nicki Minaj","Travis Scott","Olivia Rodrigo",
-      "Sabrina Carpenter","Chris Martin"
+      "Sabrina Carpenter","Chris Martin",
+      "The Beatles","Shakira","Justin Timberlake","Britney Spears","Jennifer Lopez","Miley Cyrus",
+      "Frank Sinatra","Aretha Franklin","Tina Turner","Cher","Janet Jackson","Alicia Keys","Pink",
+      "Christina Aguilera","Shania Twain","Phil Collins","Rod Stewart","Bruce Springsteen","Billy Joel",
+      "George Michael","Lionel Richie","Amy Winehouse","Queen","Coldplay","The Rolling Stones","AC/DC",
+      "Metallica","Pink Floyd","Eagles","Nirvana","Linkin Park","Imagine Dragons","Maroon 5",
+      "One Direction","BLACKPINK","ABBA","Bon Jovi","Guns N' Roses","U2","Green Day",
+      "Red Hot Chili Peppers","The Beach Boys","Fleetwood Mac","Radiohead","Arctic Monkeys","Oasis",
+      "The Police","Bee Gees","Black Sabbath","Aerosmith","Scorpions","Iron Maiden","Def Leppard",
+      "The Who","Deep Purple","The Doors","Creedence Clearwater Revival","Foo Fighters",
+      "The Cranberries","Evanescence","System of a Down","The Black Eyed Peas","Gorillaz",
+      "The Chainsmokers","OneRepublic","Twenty One Pilots","Backstreet Boys",
+      "NSYNC","Spice Girls","Westlife","The Killers","Tupac Shakur","The Notorious B.I.G.","Snoop Dogg","50 Cent",
+      "Lil Wayne","Kendrick Lamar","Nas","Dr. Dre","Ice Cube","LL Cool J","Missy Elliott","Pitbull",
+      "Akon","J. Cole","Tyler, The Creator","Doja Cat","Megan Thee Stallion","Lil Baby",
+      "Childish Gambino","Bad Bunny","J Balvin","Karol G","Daddy Yankee","Enrique Iglesias",
+      "Ricky Martin","Luis Fonsi","Maluma","Ozuna","Rosalía","Marc Anthony","Romeo Santos",
+      "Gloria Estefan","Julio Iglesias","Juanes","Carlos Santana","Anitta","Don Omar",
+      "Alejandro Sanz","Camila Cabello","Becky G","Nicky Jam","Peso Pluma","Arijit Singh",
+      "Atif Aslam","Lata Mangeshkar","Kishore Kumar","Mohammed Rafi","Asha Bhosle","Udit Narayan",
+      "Diljit Dosanjh","Sidhu Moose Wala","Karan Aujla","AP Dhillon","Yo Yo Honey Singh","Badshah",
+      "Rahat Fateh Ali Khan","Nusrat Fateh Ali Khan","Kumar Sanu","Neha Kakkar","Sunidhi Chauhan",
+      "Pritam","Jubin Nautiyal","Shankar Mahadevan","Jungkook","Lisa","PSY","G-Dragon","IU",
+      "David Guetta","Calvin Harris","Avicii","Alan Walker","Marshmello","Tiësto","Martin Garrix",
+      "DJ Snake","Zayn Malik","Sam Smith","Lana Del Rey","Sia","Halsey","Charlie Puth","John Legend",
+      "Jason Derulo","Usher","Chris Brown","Ne-Yo","Jennifer Hudson"
     ]},
     { key:'sports', label:'Sports Legends', icon:'🏆', names:[
       "Cristiano Ronaldo","Lionel Messi","LeBron James","Michael Jordan","Serena Williams",
@@ -554,7 +641,8 @@
       "Stephen Hawking","Prithvi Narayan Shah","Gautama Buddha","Bhanu Bhakta Acharya",
       "Adolf Hitler","Kim Jong Un","Donald Trump","Benjamin Netanyahu","Osama bin Laden","Jesus Christ",
       "King Charles III","Queen Camilla","Warren Buffett","Mukesh Ambani","Bernard Arnault","Jack Ma",
-      "Ram","Sita","Hanuman","Ravan","Laxman","Ganesh","Mona Lisa","Statue of Liberty"
+      "Ram","Sita","Hanuman","Ravan","Laxman","Ganesh","Mona Lisa","Statue of Liberty","Kichkandi",
+      "Christopher Columbus","Jeffrey Epstein"
     ]},
     { key:'cartoons', label:'Cartoons & Fiction', icon:'🦸', names:[
       "Mickey Mouse","SpongeBob SquarePants","Batman","Superman","Spider-Man","Harry Potter",
@@ -582,6 +670,533 @@
       "Mr. India","Krrish","Baadshah","Radhe Mohan (Tere Naam)","Ghajini","Mogambo",
       "Chulbul Pandey","Chatur (3 Idiots)","Singham"
     ]}
+  ];
+
+  // Quiz mode's trivia bank. Each entry is [question, answer]. Grown the same way the
+  // name rosters did -- as a plain array that's easy to keep appending to over time,
+  // rather than one fixed, final list.
+  const QUIZ_QUESTIONS = [
+    // Geography
+    ["What is the largest country in the world by area?","Russia"],
+    ["What is the smallest country in the world?","Vatican City"],
+    ["Which river is traditionally considered the longest in the world?","The Nile"],
+    ["What is the capital of Australia?","Canberra"],
+    ["What is the capital of Canada?","Ottawa"],
+    ["Which desert is the largest hot desert in the world?","The Sahara"],
+    ["What is the tallest mountain in the world?","Mount Everest"],
+    ["Which ocean is the largest?","The Pacific Ocean"],
+    ["What is the capital of Japan?","Tokyo"],
+    ["Which country has the most natural lakes?","Canada"],
+    ["What is the smallest continent by land area?","Australia"],
+    ["Which African country was formerly known as Abyssinia?","Ethiopia"],
+    ["What is the capital of Egypt?","Cairo"],
+    ["Which mountain range is considered the boundary between Europe and Asia?","The Ural Mountains"],
+    ["What is the longest river in South America?","The Amazon River"],
+    ["Which country straddles both Europe and Asia, with Istanbul split by the Bosphorus?","Turkey"],
+    ["What is the capital of Brazil?","Brasília"],
+    ["Which is the driest desert on Earth?","The Atacama Desert"],
+    ["What is the capital of South Korea?","Seoul"],
+    ["What is the capital of Germany?","Berlin"],
+    ["Which country has the most time zones, due to its overseas territories?","France"],
+    ["What is the capital of Italy?","Rome"],
+    ["Which strait separates Europe from Africa?","The Strait of Gibraltar"],
+    ["What is the highest waterfall in the world?","Angel Falls"],
+    ["Which country is home to the Great Barrier Reef?","Australia"],
+    ["What is the capital of Russia?","Moscow"],
+    ["Which US state is the largest by area?","Alaska"],
+    ["What is the capital of Argentina?","Buenos Aires"],
+    ["Which country has the longest coastline in the world?","Canada"],
+    ["What is the capital of Spain?","Madrid"],
+    ["Which mountain is known as the \"Roof of Africa\"?","Mount Kilimanjaro"],
+    ["What is the capital of Turkey?","Ankara"],
+    ["Which US city is known as the \"Big Apple\"?","New York City"],
+    ["What is the capital of China?","Beijing"],
+    ["Which country gifted the Statue of Liberty to the USA?","France"],
+    ["What is the capital of India?","New Delhi"],
+    ["Which sea is the saltiest body of water on Earth?","The Dead Sea"],
+    ["What is the capital of Mexico?","Mexico City"],
+    ["Which continent is the Sahara Desert located on?","Africa"],
+    ["What is the capital of the United Kingdom?","London"],
+    ["Which country is the largest archipelago nation, made up of over 17,000 islands?","Indonesia"],
+    ["What is the capital of Nepal?","Kathmandu"],
+    ["Which river flows through Paris?","The Seine"],
+    ["What is the capital of France?","Paris"],
+    ["Which inhabited continent has no currently active volcanoes?","Australia"],
+    ["What is the capital of Kenya?","Nairobi"],
+    ["Which country is famously shaped like a boot?","Italy"],
+    ["What is the capital of Switzerland?","Bern"],
+    ["Which US state is known as the \"Sunshine State\"?","Florida"],
+    ["What is the capital of Iceland?","Reykjavik"],
+    ["Which country's capital, Wellington, is the southernmost national capital in the world?","New Zealand"],
+    ["What is the capital of Portugal?","Lisbon"],
+    ["Which African country officially has three capital cities?","South Africa"],
+    ["What is the capital of Greece?","Athens"],
+    ["Which is the smallest US state by area?","Rhode Island"],
+    ["What is the capital of Thailand?","Bangkok"],
+    ["Which canal connects the Mediterranean Sea and the Red Sea?","The Suez Canal"],
+    ["What is the capital of Vietnam?","Hanoi"],
+    ["Which canal connects the Atlantic and Pacific Oceans through Central America?","The Panama Canal"],
+
+    // Human Body & Health
+    ["What is the largest organ in the human body?","The skin"],
+    ["How many bones are in the adult human body?","206"],
+    ["What is the largest bone in the human body?","The femur (thigh bone)"],
+    ["What is the smallest bone in the human body?","The stapes, in the ear"],
+    ["How many chambers does the human heart have?","Four"],
+    ["What is often called the powerhouse of the cell?","The mitochondria"],
+    ["Which organ pumps blood throughout the body?","The heart"],
+    ["How many pairs of ribs does the human body typically have?","12 pairs"],
+    ["What is the main function of red blood cells?","Carrying oxygen"],
+    ["Which part of the brain controls balance and coordination?","The cerebellum"],
+    ["What is the body's largest internal organ?","The liver"],
+    ["How many basic taste sensations can the tongue detect?","Five"],
+    ["What is the approximate normal human body temperature in Celsius?","37°C"],
+    ["Which gas do humans exhale the most of, besides nitrogen?","Carbon dioxide"],
+    ["What is the medical term for the voice box?","The larynx"],
+    ["How many chromosomes do humans normally have?","46"],
+    ["What connects muscles to bones?","Tendons"],
+    ["What connects bones to other bones?","Ligaments"],
+    ["Which organ produces insulin?","The pancreas"],
+    ["What is the main component of human blood by volume?","Plasma"],
+    ["Which blood type is known as the universal donor?","O negative"],
+    ["How many lungs does the human body have?","Two"],
+    ["What is the main function of white blood cells?","Fighting infection"],
+    ["Which sense organ is responsible for hearing?","The ears"],
+    ["What is the outer layer of skin called?","The epidermis"],
+    ["Which part of the eye controls how much light enters?","The iris"],
+    ["What is the main protein found in hair and nails?","Keratin"],
+    ["Approximately how many muscles are in the human body?","Around 600"],
+    ["Which organ filters waste from the blood?","The kidneys"],
+    ["What is the human body's largest gland?","The liver"],
+    ["Which vitamin is produced when skin is exposed to sunlight?","Vitamin D"],
+    ["What is the average resting heart rate range in beats per minute?","About 60–100"],
+    ["Which part of the brain plays a key role in forming new memories?","The hippocampus"],
+    ["What is the fluid part of blood called?","Plasma"],
+    ["Which organ is mainly responsible for detoxifying chemicals in the body?","The liver"],
+    ["How many sets of teeth do humans have over a lifetime?","Two"],
+    ["What is the scientific name for the windpipe?","The trachea"],
+    ["Which bone is also known as the collarbone?","The clavicle"],
+    ["What is the hardest substance in the human body?","Tooth enamel"],
+    ["Which body system is primarily responsible for digestion?","The digestive system"],
+    ["Approximately how long is the human small intestine?","About 6 metres (20 feet)"],
+    ["Which hormone is known as the \"fight or flight\" hormone?","Adrenaline"],
+    ["What is the medical term for high blood pressure?","Hypertension"],
+    ["Which part of the body is mainly affected by arthritis?","The joints"],
+    ["What is the main function of the respiratory system?","Gas exchange — taking in oxygen and releasing carbon dioxide"],
+    ["How many pairs of chromosomes do humans have?","23 pairs"],
+    ["Which organ stores bile produced by the liver?","The gallbladder"],
+    ["What is the term for the heart's natural pacemaker?","The sinoatrial (SA) node"],
+    ["Which sense is associated with the nose?","Smell"],
+    ["Approximately what percentage of the adult human body is water?","About 60%"],
+
+    // Science
+    ["What is the chemical symbol for gold?","Au"],
+    ["What is the chemical formula for water?","H2O"],
+    ["What force pulls objects toward the Earth?","Gravity"],
+    ["What is the chemical symbol for iron?","Fe"],
+    ["How many elements are commonly listed on the periodic table?","118"],
+    ["What gas do plants absorb from the atmosphere for photosynthesis?","Carbon dioxide"],
+    ["What is the boiling point of water at sea level in Celsius?","100°C"],
+    ["What is the freezing point of water in Celsius?","0°C"],
+    ["What is the chemical symbol for sodium?","Na"],
+    ["Who developed the theory of relativity?","Albert Einstein"],
+    ["Approximately how fast does light travel, in kilometres per second?","About 300,000 km/s"],
+    ["What is the chemical symbol for oxygen?","O"],
+    ["Which scientist formulated the laws of motion and universal gravitation?","Isaac Newton"],
+    ["What is the process by which plants make their own food called?","Photosynthesis"],
+    ["What is the smallest unit of matter that retains an element's properties?","The atom"],
+    ["What is the chemical symbol for carbon?","C"],
+    ["What is the pH value of pure water?","7 (neutral)"],
+    ["What is the chemical symbol for silver?","Ag"],
+    ["Which scientist proposed the theory of evolution by natural selection?","Charles Darwin"],
+    ["What is the study of living organisms called?","Biology"],
+    ["What is the study of matter and energy called?","Physics"],
+    ["What is the study of chemical substances and their reactions called?","Chemistry"],
+    ["What gas makes up the majority of Earth's atmosphere?","Nitrogen"],
+    ["What is the chemical symbol for helium?","He"],
+    ["Who is commonly credited with inventing the practical light bulb?","Thomas Edison"],
+    ["Which subatomic particle carries a negative charge?","The electron"],
+    ["Which subatomic particle carries a positive charge?","The proton"],
+    ["Which subatomic particle has no electric charge?","The neutron"],
+    ["What is the chemical formula for table salt?","NaCl"],
+    ["Which planet is known for its prominent, easily visible ring system?","Saturn"],
+    ["What type of energy is stored in a stretched rubber band?","Elastic potential energy"],
+    ["What is the process of a liquid turning into a gas called?","Evaporation"],
+    ["What is the process of a gas turning into a liquid called?","Condensation"],
+    ["What is the unit of electrical resistance?","The ohm"],
+    ["What is the unit used to measure electric current?","The ampere"],
+    ["What is the unit used to measure force?","The newton"],
+    ["Who discovered penicillin?","Alexander Fleming"],
+    ["What is DNA short for?","Deoxyribonucleic acid"],
+    ["What is the basic structural unit of all living things?","The cell"],
+    ["Which plant cell organelle is responsible for photosynthesis?","The chloroplast"],
+    ["What is the chemical symbol for potassium?","K"],
+    ["What natural phenomenon is caused by sunlight refracting through water droplets?","A rainbow"],
+    ["What is the hardest known natural substance on Earth?","Diamond"],
+    ["What do you call an animal that eats only plants?","A herbivore"],
+    ["What do you call an animal that eats only meat?","A carnivore"],
+    ["What do you call an animal that eats both plants and meat?","An omnivore"],
+    ["What is the central part of an atom called?","The nucleus"],
+    ["What force opposes motion between two surfaces in contact?","Friction"],
+    ["What is the term for a substance changing directly from solid to gas?","Sublimation"],
+    ["Which gas is commonly known as laughing gas?","Nitrous oxide"],
+    ["What is the chemical symbol for lead?","Pb"],
+    ["Which element fuels the nuclear fusion that powers the sun?","Hydrogen"],
+    ["What is the study of stars, planets, and the universe called?","Astronomy"],
+    ["What term describes the amount of matter in an object?","Mass"],
+    ["What is the SI (scientific) unit of temperature?","Kelvin"],
+    ["What is the chemical symbol for calcium?","Ca"],
+    ["What type of lens is used in glasses to correct nearsightedness?","A concave lens"],
+    ["What is the term for a substance that speeds up a chemical reaction without being consumed?","A catalyst"],
+    ["What is the chemical symbol for nitrogen?","N"],
+    ["What do you call the number of protons in an atom's nucleus?","The atomic number"],
+    ["Which simple machine is a ramp used to raise or lower a load?","An inclined plane"],
+
+    // Space & Astronomy
+    ["Which planet is known as the Red Planet?","Mars"],
+    ["What is the closest star to Earth?","The Sun"],
+    ["How many planets are in our solar system?","Eight"],
+    ["Which planet is the largest in our solar system?","Jupiter"],
+    ["Which planet is the smallest in our solar system?","Mercury"],
+    ["Which planet is closest to the sun?","Mercury"],
+    ["What is the name of Earth's natural satellite?","The Moon"],
+    ["Which galaxy do we live in?","The Milky Way"],
+    ["Who was the first man to walk on the Moon?","Neil Armstrong"],
+    ["What do we call a group of stars that forms a recognizable pattern?","A constellation"],
+    ["What do we call a star that explodes at the end of its life?","A supernova"],
+    ["Which planet currently has the most known moons?","Saturn"],
+    ["What term describes a rocky object, smaller than a planet, orbiting the sun?","An asteroid"],
+    ["What do we call an icy object that orbits the sun and develops a glowing tail near it?","A comet"],
+    ["Which planet is famous for its Great Red Spot?","Jupiter"],
+    ["What do astronomers call a collapsed star with gravity so strong that not even light escapes?","A black hole"],
+    ["Approximately how long does it take Earth to orbit the Sun?","About 365 days"],
+    ["Approximately how long does it take the Moon to orbit the Earth?","About 27–29 days"],
+    ["What is the name of NASA's space shuttle that first flew into orbit in 1981?","Columbia"],
+    ["Who was the first human in space?","Yuri Gagarin"],
+    ["What is the term for the point in an orbit closest to the Earth?","Perigee"],
+    ["What do we call the layer of gases surrounding a planet?","The atmosphere"],
+    ["Which planet is tilted on its side, with an extreme axial tilt?","Uranus"],
+    ["What do many scientists believe was the explosive origin of the universe?","The Big Bang"],
+    ["What is the name of the space station currently orbiting Earth with international crews?","The International Space Station"],
+    ["Which planet has the shortest day of any planet in the solar system?","Jupiter"],
+    ["Which planet has the longest day of any planet in the solar system?","Venus"],
+    ["What is the name of the axis-like imaginary line around which a planet spins?","Its axis"],
+    ["What do we call a massive, gravitationally bound system of stars, gas, and dust?","A galaxy"],
+    ["What is the name of the space telescope launched in 1990 that captured famous deep-space images?","The Hubble Space Telescope"],
+    ["Which planet is sometimes called Earth's \"twin\" due to its similar size?","Venus"],
+    ["Which dwarf planet was reclassified from full planet status in 2006?","Pluto"],
+    ["What do we call the curved path a planet takes around the sun?","Its orbit"],
+    ["How many moons does Earth have?","One"],
+    ["What do we call it when the Moon passes between the Earth and the Sun, blocking sunlight?","A solar eclipse"],
+    ["What do we call it when the Earth passes between the Sun and the Moon, casting a shadow on the Moon?","A lunar eclipse"],
+    ["What is the term for the path of space debris that burns up in Earth's atmosphere, seen as a streak of light?","A meteor (shooting star)"],
+    ["Which planet was the first to be discovered using a telescope rather than the naked eye?","Uranus"],
+    ["What do we call a star, like our Sun, in the main stable stage of its life cycle?","A main-sequence star"],
+    ["What is the name for the boundary around a black hole beyond which nothing can escape?","The event horizon"],
+
+    // Animals & Nature
+    ["What is the fastest land animal?","The cheetah"],
+    ["What is the largest mammal in the world?","The blue whale"],
+    ["What is the largest land animal?","The African elephant"],
+    ["What is the tallest animal in the world?","The giraffe"],
+    ["How many legs does a spider have?","Eight"],
+    ["What is a baby kangaroo called?","A joey"],
+    ["What is a baby dog called?","A puppy"],
+    ["What is a baby cat called?","A kitten"],
+    ["What is a group of lions called?","A pride"],
+    ["What is a group of wolves called?","A pack"],
+    ["What is the only mammal capable of true flight?","The bat"],
+    ["Which flightless bird is known for being a very fast runner?","The ostrich"],
+    ["What is the national bird of the United States?","The bald eagle"],
+    ["Which animal is known as the \"King of the Jungle\"?","The lion"],
+    ["What is the term for an animal that is active mainly at night?","Nocturnal"],
+    ["Which reptile can regrow its tail if it loses it?","A lizard, such as a gecko"],
+    ["What is the largest species of big cat?","The tiger"],
+    ["Which large land mammal is known for its exceptionally long lifespan?","The elephant"],
+    ["How many hearts does an octopus have?","Three"],
+    ["What color is a polar bear's skin underneath its white fur?","Black"],
+    ["Which insect pollinates flowers and produces honey?","The bee"],
+    ["What is a baby cow called?","A calf"],
+    ["What is a baby sheep called?","A lamb"],
+    ["Which animal is famous for changing color to blend into its surroundings?","The chameleon"],
+    ["What is the slowest-moving mammal in the world?","The sloth"],
+    ["Which sea creature has eight arms?","The octopus"],
+    ["On which continent do penguins live in the wild?","Antarctica"],
+    ["What do you call a group of fish?","A school"],
+    ["Which big cat is unable to roar?","The cheetah"],
+    ["Which harsh environment is the camel especially adapted to survive in?","The desert"],
+    ["Which common farm animal is known to sleep standing up?","The horse"],
+    ["What is the heaviest flying bird in the world?","The kori bustard (or, among very large birds, the ostrich holds the heaviest-bird-overall record but cannot fly)"],
+    ["Which egg-laying mammal is found only in Australia?","The platypus"],
+    ["What do you call a group of crows?","A murder"],
+    ["Which animal has black and white stripes that are unique to each individual?","The zebra"],
+    ["Which bird is the fastest animal on Earth during its hunting dive?","The peregrine falcon"],
+    ["What do you call a baby horse?","A foal"],
+    ["Which venomous snake is known for flaring a hood when threatened?","The cobra"],
+    ["Which large land mammal is famously unable to jump?","The elephant"],
+    ["What is the name for the process by which a caterpillar changes into a butterfly?","Metamorphosis"],
+    ["What do you call an animal that hunts other animals for food?","A predator"],
+    ["What is the name for the home of a bee colony?","A hive"],
+    ["Which Australian marsupial carries its young in a pouch and moves by hopping?","The kangaroo"],
+    ["What is the largest species of shark?","The whale shark"],
+    ["Which bird is well known for being able to mimic human speech?","The parrot"],
+    ["What is the scientific term for animals that reproduce by laying eggs?","Oviparous"],
+    ["Which great ape is considered humans' closest living relative?","The chimpanzee"],
+    ["What do you call a baby frog?","A tadpole"],
+    ["Which desert mammal stores fat, not water, in its hump?","The camel"],
+    ["Which bear species is the largest living land carnivore?","The polar bear"],
+
+    // Sports
+    ["How many players are on a standard soccer team on the field at once?","11"],
+    ["How many players are on a basketball team on the court at once?","5"],
+    ["In which sport would you perform a \"slam dunk\"?","Basketball"],
+    ["How many rings are on the Olympic flag?","Five"],
+    ["In tennis, what is a score of zero called?","Love"],
+    ["How many holes are played in a standard round of golf?","18"],
+    ["Which country is credited with inventing the sport of cricket?","England"],
+    ["How many rounds are typically in a professional championship boxing bout?","12"],
+    ["What shape is a baseball infield often said to resemble?","A diamond"],
+    ["How many players are on a rugby union team on the field?","15"],
+    ["In which sport do players use a shuttlecock?","Badminton"],
+    ["What is the maximum score possible with three darts thrown at the triple 20?","180"],
+    ["How often are the Summer Olympic Games held?","Every four years"],
+    ["Which combat sport is nicknamed \"the sweet science\"?","Boxing"],
+    ["Which swimming stroke is swum on the back, facing upward?","Backstroke"],
+    ["What is the term for a score of one under par on a single golf hole?","A birdie"],
+    ["What is the term for a score of two under par on a single golf hole?","An eagle"],
+    ["In American football, how many points is a touchdown worth before the extra point?","Six"],
+    ["How many players, including the goalie, are on an ice hockey team on the ice at once?","Six"],
+    ["Which Grand Slam tennis tournament is played on clay courts?","The French Open"],
+    ["Which Grand Slam tennis tournament is played on grass courts?","Wimbledon"],
+    ["How many players are on a volleyball team on the court?","Six"],
+    ["What is the term for a perfect game of all strikes in bowling, scoring 300?","A perfect game"],
+    ["What term describes a player scoring three goals in a single game, common in soccer and hockey?","A hat-trick"],
+    ["How many points is a three-pointer worth in basketball?","Three"],
+    ["What is the cricket term for a batsman dismissed without scoring any runs?","A duck"],
+    ["Which country has won the most FIFA World Cup titles?","Brazil"],
+    ["How many Grand Slam tennis tournaments are held each year?","Four"],
+    ["In which sport do competitors use an oar to move a boat?","Rowing"],
+    ["How many players make up a standard baseball team on the field?","Nine"],
+    ["Which Japanese martial art's name translates to \"the gentle way\"?","Judo"],
+    ["In snooker, what is the maximum possible break in a single turn?","147"],
+    ["What cricket term describes a bowler taking three wickets on three consecutive deliveries?","A hat-trick"],
+    ["Which sport is traditionally played on the grass courts of Wimbledon?","Tennis"],
+    ["In which sport would you find a \"pommel horse\"?","Gymnastics"],
+    ["Approximately how long, in kilometres, is a marathon race?","About 42.2 km"],
+    ["What is the term for a tied score in soccer?","A draw"],
+    ["Which sport uses terms like \"spare\" and \"strike\"?","Bowling"],
+    ["How many players are on a cricket team?","11"],
+    ["In Formula 1 racing, what color flag signals the end of a race?","The checkered flag"],
+    ["What is the national sport of Japan?","Sumo wrestling"],
+    ["Which sport uses a stick to hit a small rubber puck into a net?","Ice hockey"],
+    ["How many periods are in a standard ice hockey game?","Three"],
+    ["How many quarters are in a standard NBA basketball game?","Four"],
+    ["Which cycling race is one of the most famous multi-stage races in the world, held mostly in France?","The Tour de France"],
+    ["In which sport do athletes compete in events like the long jump and the javelin throw?","Athletics (track and field)"],
+    ["What is the term for the area a boxing match takes place in?","The ring"],
+    ["Which sport is played on a court with a net, scoring points as \"15, 30, 40, game\"?","Tennis"],
+    ["In which winter sport do competitors slide down an icy track on a sled, lying face up?","Luge"],
+    ["Which sport features the Ashes, a historic rivalry between England and Australia?","Cricket"],
+
+    // History
+    ["In which year did World War II end?","1945"],
+    ["In which year did World War I begin?","1914"],
+    ["Who was the first President of the United States?","George Washington"],
+    ["In which year did the Titanic sink?","1912"],
+    ["Which ancient civilization built the pyramids of Giza?","The ancient Egyptians"],
+    ["Who was the British monarch during most of World War I?","King George V"],
+    ["In which year did the Berlin Wall fall?","1989"],
+    ["Who painted the Mona Lisa?","Leonardo da Vinci"],
+    ["Which empire was ruled by Julius Caesar?","The Roman Empire"],
+    ["In which year did India gain independence from British rule?","1947"],
+    ["Which war was fought between the Northern and Southern United States?","The American Civil War"],
+    ["Who wrote the first draft of the United States Declaration of Independence?","Thomas Jefferson"],
+    ["Which ancient wonder of the world was a famous lighthouse located in Alexandria, Egypt?","The Lighthouse of Alexandria"],
+    ["Who was the first Emperor of Rome?","Augustus"],
+    ["In which year did the French Revolution begin?","1789"],
+    ["Which explorer is credited with reaching the Americas in 1492?","Christopher Columbus"],
+    ["Who led Nazi Germany during World War II?","Adolf Hitler"],
+    ["In which US city was President John F. Kennedy assassinated?","Dallas, Texas"],
+    ["In which city is the Eiffel Tower located?","Paris"],
+    ["Who was the British Prime Minister for most of World War II?","Winston Churchill"],
+    ["Which famous wall separated East and West Berlin during the Cold War?","The Berlin Wall"],
+    ["Who led India's non-violent independence movement?","Mahatma Gandhi"],
+    ["Which vast empire did Genghis Khan found?","The Mongol Empire"],
+    ["In which year did the Wright brothers achieve the first powered flight?","1903"],
+    ["Which queen of ancient Egypt is one of history's most famous female pharaohs?","Cleopatra"],
+    ["What was the name of the ship that brought the Pilgrims to America in 1620?","The Mayflower"],
+    ["Which modern country was formerly known as Persia?","Iran"],
+    ["In which year did the Soviet Union dissolve?","1991"],
+    ["Who was the first female Prime Minister of the United Kingdom?","Margaret Thatcher"],
+    ["Which ancient Greek city-state is considered the birthplace of democracy?","Athens"],
+    ["Whose assassination in Sarajevo in 1914 helped trigger World War I?","Archduke Franz Ferdinand"],
+    ["Which ancient Chinese wall was built to protect against invasions?","The Great Wall of China"],
+    ["Who was the first Prime Minister of independent India?","Jawaharlal Nehru"],
+    ["Which country was divided into North and South after World War II, leading to a major war in the 1950s?","Korea"],
+    ["In which decade did the Great Depression begin?","The 1930s (it began in 1929)"],
+    ["Which US president is depicted on the one-dollar bill?","George Washington"],
+    ["Which ancient civilization is credited with inventing writing using cuneiform script?","The Sumerians"],
+    ["Which Macedonian king built one of the largest empires of the ancient world?","Alexander the Great"],
+    ["In which year did the September 11 attacks on the World Trade Center occur?","2001"],
+    ["Which country was ruled by Tsars before the Russian Revolution?","Russia"],
+    ["Who led the Cuban Revolution and later became Cuba's leader?","Fidel Castro"],
+    ["In which year was the United Nations founded?","1945"],
+    ["Which English king signed the Magna Carta in 1215?","King John"],
+    ["Whose expedition was the first to circumnavigate the globe, though he died before it was completed?","Ferdinand Magellan"],
+    ["What was Constantinople renamed after the fall of the Ottoman Empire?","Istanbul"],
+    ["What was the name of the deadly global flu pandemic of 1918–1919?","The Spanish Flu"],
+    ["Which ancient Athenian philosopher was sentenced to death by drinking hemlock?","Socrates"],
+    ["Which king is credited with unifying the kingdom of Nepal?","Prithvi Narayan Shah"],
+    ["Which country was the first in the world to grant women the right to vote nationally?","New Zealand"],
+    ["Which Chinese dynasty built much of the Great Wall as it stands today?","The Ming dynasty"],
+
+    // Food & Drink
+    ["What is the main ingredient in guacamole?","Avocado"],
+    ["Which country is credited with inventing pizza?","Italy"],
+    ["What is the rice in sushi traditionally seasoned with?","Vinegar"],
+    ["Which fruit, popular in Southeast Asia, is banned from many hotels due to its strong smell?","The durian"],
+    ["What type of layered, buttery dough is used to make croissants?","Laminated dough"],
+    ["Which spice, derived from the crocus flower, is the most expensive by weight?","Saffron"],
+    ["What is the main ingredient in hummus?","Chickpeas"],
+    ["Which Mesoamerican civilizations first cultivated the cacao bean used to make chocolate?","The Aztecs and Maya"],
+    ["What bean is tofu made from?","Soybeans"],
+    ["Which drink is made by fermenting grapes?","Wine"],
+    ["Which grain is most commonly used to make bread?","Wheat"],
+    ["Which country is credited with originating sushi?","Japan"],
+    ["What is the main ingredient in traditional Indian dal?","Lentils"],
+    ["Which spice is used to add the \"warming\" note to mulled wine and studded whole into baked ham?","Cloves"],
+    ["What vegetable is the main ingredient in traditional French onion soup?","Onions"],
+    ["Which beverage is brewed from roasted coffee beans?","Coffee"],
+    ["What is Japanese miso soup primarily made from?","Fermented soybean paste"],
+    ["Which country is the world's largest producer of coffee?","Brazil"],
+    ["What is the name of the spongy Ethiopian flatbread used to scoop up stews?","Injera"],
+    ["Which spice gives curry powder its distinctive yellow color?","Turmeric"],
+    ["What herb is the main ingredient in traditional Italian pesto?","Basil"],
+    ["Which nut is used to make marzipan?","Almonds"],
+    ["What is the main ingredient of a traditional French baguette?","Wheat flour"],
+    ["Which country is credited with originating the croissant in its modern form?","France"],
+    ["What is the name of the Mexican dish made from a folded tortilla with a filling?","A taco"],
+    ["What vegetable is fermented to make traditional Korean kimchi?","Napa cabbage"],
+    ["Which citrus fruit is used to make the Italian liqueur limoncello?","Lemons"],
+    ["Which grain is the main ingredient in traditional Spanish paella?","Rice"],
+    ["Which spice, native to India, is sometimes called the \"king of spices\"?","Black pepper"],
+    ["What two main ingredients make up traditional Greek tzatziki sauce?","Yogurt and cucumber"],
+    ["Which drink is traditionally made by fermenting malted barley with hops?","Beer"],
+    ["What is the main ingredient of traditional Swiss fondue?","Melted cheese"],
+    ["Which country is credited with inventing the hamburger in its modern form?","The United States"],
+    ["What is the Japanese term for seafood or vegetables that are battered and deep-fried?","Tempura"],
+    ["What is traditionally spread on scones alongside clotted cream in an English cream tea?","Jam"],
+
+    // Arts, Literature & Language
+    ["Who wrote the play \"Romeo and Juliet\"?","William Shakespeare"],
+    ["How many letters are in the English alphabet?","26"],
+    ["Who painted the ceiling of the Sistine Chapel?","Michelangelo"],
+    ["Which language has the most native speakers in the world?","Mandarin Chinese"],
+    ["Who wrote the \"Harry Potter\" book series?","J.K. Rowling"],
+    ["What is the term for a 14-line poem, often with a specific rhyme scheme?","A sonnet"],
+    ["Who composed the \"Ode to Joy\" in his Ninth Symphony?","Ludwig van Beethoven"],
+    ["Which artist famously cut off part of his own ear and painted \"Starry Night\"?","Vincent van Gogh"],
+    ["Who wrote the novel \"Pride and Prejudice\"?","Jane Austen"],
+    ["What is the official language of Brazil?","Portuguese"],
+    ["Who wrote \"The Adventures of Tom Sawyer\"?","Mark Twain"],
+    ["Which art movement, alongside Georges Braque, is Pablo Picasso credited with founding?","Cubism"],
+    ["Who created the fictional detective Sherlock Holmes?","Sir Arthur Conan Doyle"],
+    ["What is the national language of Nepal?","Nepali"],
+    ["Who composed the opera \"The Magic Flute\"?","Wolfgang Amadeus Mozart"],
+    ["In Shakespeare's \"Hamlet\", who is Hamlet's uncle and the man who murdered his father?","Claudius"],
+    ["What is the name for a traditional 17-syllable form of Japanese poetry?","Haiku"],
+    ["Who wrote the novels \"1984\" and \"Animal Farm\"?","George Orwell"],
+    ["Which sculptor created the famous statue of \"David\"?","Michelangelo"],
+    ["What language is primarily spoken in Mexico?","Spanish"],
+    ["Who painted \"The Last Supper\"?","Leonardo da Vinci"],
+    ["Which author created the detective Hercule Poirot?","Agatha Christie"],
+    ["What is the name of the fictional wizarding school in the Harry Potter series?","Hogwarts"],
+    ["Who wrote the ancient Greek epic poem \"The Odyssey\"?","Homer"],
+    ["Which painting style, focused on light and everyday scenes, is Claude Monet associated with?","Impressionism"],
+    ["What is the official language of Egypt?","Arabic"],
+    ["Which American author wrote \"The Great Gatsby\"?","F. Scott Fitzgerald"],
+    ["What is the term for a short story that teaches a moral lesson, often using animal characters?","A fable"],
+    ["Who wrote the novel \"War and Peace\"?","Leo Tolstoy"],
+    ["Which artist painted \"The Scream\"?","Edvard Munch"],
+    ["What is the official language of France?","French"],
+    ["Who wrote \"The Chronicles of Narnia\"?","C.S. Lewis"],
+    ["Which Shakespeare play features a fairy king named Oberon and a mischievous sprite named Puck?","A Midsummer Night's Dream"],
+    ["Which composer is known as the \"Father of the Symphony\"?","Joseph Haydn"],
+    ["Who wrote \"Alice's Adventures in Wonderland\"?","Lewis Carroll"],
+
+    // Technology & Inventions
+    ["Who is credited with inventing the telephone?","Alexander Graham Bell"],
+    ["Who founded Microsoft?","Bill Gates"],
+    ["Who co-founded Apple Inc. alongside Steve Wozniak?","Steve Jobs"],
+    ["What does \"WWW\" stand for?","World Wide Web"],
+    ["Who is credited with inventing the World Wide Web?","Tim Berners-Lee"],
+    ["What does \"CPU\" stand for in computing?","Central Processing Unit"],
+    ["Who invented the printing press with movable type in Europe?","Johannes Gutenberg"],
+    ["What does \"GPS\" stand for?","Global Positioning System"],
+    ["Who is credited with building the first practical automobile?","Karl Benz"],
+    ["Which company created the iPhone?","Apple"],
+    ["Who invented dynamite?","Alfred Nobel"],
+    ["What does \"USB\" stand for?","Universal Serial Bus"],
+    ["Which company developed the Windows operating system?","Microsoft"],
+    ["Who designed the Analytical Engine and is considered a father of the computer?","Charles Babbage"],
+    ["What does \"AI\" stand for in technology?","Artificial Intelligence"],
+    ["Which two brothers achieved the first powered flight in 1903?","Orville and Wilbur Wright"],
+    ["What does \"HTML\" stand for?","HyperText Markup Language"],
+    ["Which company created the Android operating system?","Google"],
+    ["Which Scottish inventor is credited with demonstrating the first working television?","John Logie Baird"],
+    ["What does \"RAM\" stand for in computing?","Random Access Memory"],
+    ["Who founded the social media platform Facebook?","Mark Zuckerberg"],
+    ["What does \"PDF\" stand for?","Portable Document Format"],
+    ["Which Scottish engineer's improvements to the steam engine helped power the Industrial Revolution?","James Watt"],
+    ["What does \"Wi-Fi\" commonly refer to?","Wireless networking technology"],
+    ["Who co-founded Google alongside Sergey Brin?","Larry Page"],
+    ["What is the name of the early electric battery invented by Alessandro Volta?","The Voltaic Pile"],
+    ["What does \"URL\" stand for?","Uniform Resource Locator"],
+    ["Who invented the phonograph, an early sound recording device?","Thomas Edison"],
+    ["Which company created the PlayStation gaming console?","Sony"],
+    ["What does \"ATM\" stand for?","Automated Teller Machine"],
+
+    // General Knowledge
+    ["How many days are there in a leap year?","366"],
+    ["How many continents are there on Earth?","Seven"],
+    ["How many colors are traditionally listed in a rainbow?","Seven"],
+    ["What is the currency of Japan?","The yen"],
+    ["What is the currency of the United Kingdom?","The pound sterling"],
+    ["How many sides does a hexagon have?","Six"],
+    ["How many sides does a pentagon have?","Five"],
+    ["What is the currency used by most European Union countries?","The euro"],
+    ["How many hours are there in a day?","24"],
+    ["How many minutes are there in an hour?","60"],
+    ["What is the currency of the United States?","The US dollar"],
+    ["How many zeros are in the number one million?","Six"],
+    ["What is the national flower of Japan, famous for its spring blossoms?","The cherry blossom"],
+    ["How many strings does a standard acoustic guitar have?","Six"],
+    ["What is the currency of India?","The Indian rupee"],
+    ["How many squares are on a chessboard?","64"],
+    ["What is currently the tallest building in the world?","The Burj Khalifa"],
+    ["How many players are needed to play a standard game of chess?","Two"],
+    ["What is the currency of China?","The yuan"],
+    ["How many degrees are in a right angle?","90"],
+    ["How many degrees are in a full circle?","360"],
+    ["What do you call a shape with three sides?","A triangle"],
+    ["What do you call a shape with four equal sides and four right angles?","A square"],
+    ["What is the freezing point of water in Fahrenheit?","32°F"],
+    ["How many wheels does a standard bicycle have?","Two"],
+    ["What is the name of Nepal's official currency?","The Nepalese rupee"],
+    ["How many cards are in a standard deck of playing cards, excluding jokers?","52"],
+    ["How many suits are there in a standard deck of playing cards?","Four"],
+    ["What do you call a word that reads the same backward as forward?","A palindrome"],
+    ["How many strings does a standard violin have?","Four"],
+    ["Which language is most commonly used worldwide as a second language for business and travel?","English"],
+    ["What do you call one of two babies born from the same pregnancy?","A twin"],
+    ["How many months have 31 days in a standard calendar year?","Seven"],
+    ["What is the scientific two-part naming system for species, developed by Linnaeus, called?","Binomial nomenclature"],
+    ["How many planets in our solar system have visible ring systems?","Four"],
+    ["What do you call a word or phrase formed by rearranging the letters of another?","An anagram"],
+    ["How many zeros are in the number one billion?","Nine"],
+    ["What is the imaginary line that divides the Earth into Northern and Southern Hemispheres called?","The equator"],
+    ["What is the line of zero degrees longitude that passes through Greenwich, England, called?","The Prime Meridian"],
+    ["How many official time zones does mainland China use, despite its size?","One"]
   ];
 
   const STORAGE = {
@@ -961,6 +1576,10 @@
       const n = playersConfig.names.length;
       btn.disabled = n < 3 || total < 1;
       btn.textContent = n < 3 ? '🕵️ Need at least 3 players' : `🕵️ Start Round (${n} players)`;
+    } else if(gameMode === 'quiz'){
+      const n = playersConfig.names.length;
+      btn.disabled = n < 1;
+      btn.textContent = n < 1 ? '🧠 Need at least 1 player' : `🧠 Start Quiz (${n} players)`;
     } else {
       btn.disabled = total < 3;
       btn.textContent = total < 3 ? '▶ Pick a category to start' : `▶ Start Game (${total} names)`;
@@ -968,10 +1587,11 @@
   }
 
   function applyModeVisibility(){
-    document.getElementById('categories-panel').style.display = (gameMode === 'friends') ? 'none' : 'block';
-    document.getElementById('custom-box').style.display = (gameMode === 'friends') ? 'none' : 'block';
+    document.getElementById('categories-panel').style.display = (gameMode === 'friends' || gameMode === 'quiz') ? 'none' : 'block';
+    document.getElementById('custom-box').style.display = (gameMode === 'friends' || gameMode === 'quiz') ? 'none' : 'block';
     document.getElementById('timer-box').style.display = (gameMode === 'solo' || gameMode === 'turns') ? 'block' : 'none';
     document.getElementById('players-box').style.display = (gameMode === 'solo') ? 'none' : 'block';
+    document.getElementById('quiz-box').style.display = (gameMode === 'quiz') ? 'block' : 'none';
   }
 
   document.getElementById('timer-row').addEventListener('click', (e)=>{
@@ -1121,6 +1741,7 @@
     else if(gameMode === 'party') startParty();
     else if(gameMode === 'friends') startFriendMode();
     else if(gameMode === 'imposter') startImposterMode();
+    else if(gameMode === 'quiz') startQuiz();
     else { ensureAudio(); runCountdownThen(startGame); }
   });
   document.getElementById('btn-replay').addEventListener('click', ()=>{ ensureAudio(); runCountdownThen(startGame); });
@@ -1584,6 +2205,128 @@
   document.getElementById('btn-imposter-replay').addEventListener('click', startImposterMode);
   document.getElementById('btn-imposter-menu').addEventListener('click', ()=>{
     resetTurnBackground();
+    renderCategoryGrid();
+    showScreen('screen-start');
+  });
+
+  /* ---------------- QUIZ MODE (Boss-hosted GK trivia with manual scoring) ---------------- */
+  const quizState = {
+    boss: 'Boss',
+    players: [],
+    scores: [],
+    pending: [],
+    remaining: [],
+    currentIndex: null,
+    askedCount: 0,
+    answerShown: false
+  };
+
+  function shuffledQuizIndices(){
+    return shuffle(Array.from({length: QUIZ_QUESTIONS.length}, (_,i)=>i));
+  }
+
+  function startQuiz(){
+    const bossInput = document.getElementById('quiz-boss-input').value.trim();
+    quizState.boss = bossInput || 'Boss';
+    quizState.players = playersConfig.names.slice();
+    quizState.scores = quizState.players.map(()=>0);
+    quizState.remaining = shuffledQuizIndices();
+    quizState.askedCount = 0;
+    nextQuizQuestion();
+    showScreen('screen-quiz-question');
+  }
+
+  function nextQuizQuestion(){
+    quizState.pending = quizState.players.map(()=>0);
+    if(quizState.remaining.length === 0) quizState.remaining = shuffledQuizIndices();
+    quizState.currentIndex = quizState.remaining.pop();
+    quizState.askedCount++;
+    quizState.answerShown = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion(){
+    const [q, a] = QUIZ_QUESTIONS[quizState.currentIndex];
+    document.getElementById('quiz-counter').textContent = `Question ${quizState.askedCount} — Boss: ${quizState.boss}`;
+    document.getElementById('quiz-question-text').textContent = q;
+    const answerBox = document.getElementById('quiz-answer-box');
+    answerBox.textContent = `Answer: ${a}`;
+    answerBox.classList.remove('shown');
+    document.getElementById('btn-quiz-reveal').textContent = '👁 Show Answer (Boss only)';
+    renderQuizScoreboard();
+  }
+
+  function renderQuizScoreboard(){
+    const box = document.getElementById('quiz-scoreboard');
+    box.innerHTML = quizState.players.map((nm,i)=>{
+      const total = quizState.scores[i] + quizState.pending[i];
+      const p = quizState.pending[i];
+      return `
+      <div class="quiz-player-row" data-i="${i}">
+        <span class="quiz-player-name">${nm}</span>
+        <span class="quiz-player-total">${total}</span>
+        <div class="quiz-score-btns">
+          <button type="button" class="qbtn qbtn-minus2${p===-2?' active':''}" data-delta="-2">-2</button>
+          <button type="button" class="qbtn qbtn-minus1${p===-1?' active':''}" data-delta="-1">-1</button>
+          <button type="button" class="qbtn qbtn-clear${p===0?' active':''}" data-delta="clear">Clear</button>
+          <button type="button" class="qbtn qbtn-plus1${p===1?' active':''}" data-delta="1">+1</button>
+        </div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('.quiz-player-row').forEach(row=>{
+      const i = parseInt(row.dataset.i,10);
+      row.querySelectorAll('.qbtn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const d = btn.dataset.delta;
+          quizState.pending[i] = (d === 'clear') ? 0 : parseInt(d,10);
+          renderQuizScoreboard();
+        });
+      });
+    });
+  }
+
+  function commitQuizPending(){
+    quizState.scores = quizState.scores.map((s,i)=> s + quizState.pending[i]);
+  }
+
+  function renderQuizTally(){
+    document.getElementById('quiz-tally-sub').textContent =
+      `${quizState.askedCount} question${quizState.askedCount===1?'':'s'} asked — Hosted by ${quizState.boss}`;
+    const rows = quizState.players.map((nm,i)=>({player:nm, score:quizState.scores[i]}));
+    const sorted = rows.slice().sort((a,b)=>b.score-a.score);
+    document.getElementById('quiz-tally-list').innerHTML = sorted.map((r,i)=>{
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;
+      return `<div class="lb-row"><span class="lb-rank">${medal}</span><span class="lb-name">${r.player}</span><span class="lb-score">${r.score}</span></div>`;
+    }).join('');
+  }
+
+  document.getElementById('btn-quiz-reveal').addEventListener('click', ()=>{
+    quizState.answerShown = !quizState.answerShown;
+    document.getElementById('quiz-answer-box').classList.toggle('shown', quizState.answerShown);
+    document.getElementById('btn-quiz-reveal').textContent = quizState.answerShown
+      ? '🙈 Hide Answer' : '👁 Show Answer (Boss only)';
+  });
+
+  document.getElementById('btn-quiz-next').addEventListener('click', ()=>{
+    commitQuizPending();
+    nextQuizQuestion();
+  });
+
+  document.getElementById('btn-quiz-end').addEventListener('click', ()=>{
+    commitQuizPending();
+    renderQuizTally();
+    showScreen('screen-quiz-done');
+  });
+
+  document.getElementById('btn-quiz-replay').addEventListener('click', ()=>{
+    quizState.scores = quizState.players.map(()=>0);
+    quizState.remaining = shuffledQuizIndices();
+    quizState.askedCount = 0;
+    nextQuizQuestion();
+    showScreen('screen-quiz-question');
+  });
+
+  document.getElementById('btn-quiz-menu').addEventListener('click', ()=>{
     renderCategoryGrid();
     showScreen('screen-start');
   });
