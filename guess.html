@@ -50,8 +50,8 @@
   .panel-instruction{ font-size:.92rem; font-weight:600; margin:0 0 16px; color:var(--navy); }
   .link-btn{ background:none; border:none; color:var(--blue); font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:underline; padding:0; }
 
-  .mode-row{ display:flex; gap:8px; margin-bottom:16px; }
-  .mode-btn{ flex:1; padding:10px 4px; border:2px solid var(--navy); border-radius:10px; background:var(--cream-soft);
+  .mode-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .mode-btn{ flex:1; min-width:30%; padding:10px 4px; border:2px solid var(--navy); border-radius:10px; background:var(--cream-soft);
     font-weight:700; font-size:.76rem; text-align:center; cursor:pointer; color:var(--navy); font-family:inherit; }
   .mode-btn.active{ background:var(--yellow); box-shadow:var(--shadow-sm); }
   .mode-btn:active{ transform:translate(2px,2px); }
@@ -220,6 +220,7 @@
         <div class="mode-btn" data-mode="turns">🔁 Turns</div>
         <div class="mode-btn" data-mode="party">🎉 Party</div>
         <div class="mode-btn" data-mode="friends">🤝 Friends</div>
+        <div class="mode-btn" data-mode="imposter">🕵️ Imposter</div>
       </div>
 
       <div id="timer-box">
@@ -416,6 +417,24 @@
     <button class="btn-row2" id="btn-party-menu" style="margin-top:10px;">⬅ Back to Menu</button>
   </div>
 
+  <!-- IMPOSTER DONE SCREEN -->
+  <div class="screen" id="screen-imposter-done">
+    <h1 class="page-title">Find the Imposter!</h1>
+    <div class="panel">
+      <p class="panel-instruction">Take turns giving ONE clue about the secret out loud — don't say it! The Imposter has to bluff along with just their category hint. Once everyone's voted on who seems suspicious, tap below to settle it.</p>
+      <button class="btn-cta" id="btn-reveal-imposter-truth">🕵️ Reveal Everything</button>
+      <div id="imposter-truth" style="display:none; margin-top:18px; text-align:center;">
+        <div class="panel-label" style="justify-content:center;">The secret was...</div>
+        <div class="avatar" id="imposter-truth-avatar" style="margin:8px auto 14px;"></div>
+        <h2 id="imposter-truth-name" style="margin:0 0 18px;"></h2>
+        <div class="panel-label" style="justify-content:center;">The Imposter was...</div>
+        <h2 id="imposter-truth-player" style="margin:8px 0 0; color:var(--red);"></h2>
+      </div>
+    </div>
+    <button class="btn-cta" id="btn-imposter-replay">🔁 New Round (same players)</button>
+    <button class="btn-row2" id="btn-imposter-menu" style="margin-top:10px;">⬅ Back to Menu</button>
+  </div>
+
 </div>
 
 <script>
@@ -559,7 +578,7 @@
   let gameMode = 'solo'; // 'solo' | 'turns' | 'party'
 
   const playersConfig = { names:['Player 1','Player 2'] };
-  const partyState = { assignments: [], idx: 0, leftoverPool: [] };
+  const partyState = { assignments: [], idx: 0, leftoverPool: [], mode: 'party' };
   const turnState = { baseNames: [], order: [], idx: 0, results: [] };
   const friendState = { names: [], perm: [], submitted: [], inputIdx: 0 };
 
@@ -884,6 +903,10 @@
       const n = playersConfig.names.length;
       btn.disabled = n < 2;
       btn.textContent = n < 2 ? '🤝 Need at least 2 players' : `🤝 Start Assigning Names (${n} players)`;
+    } else if(gameMode === 'imposter'){
+      const n = playersConfig.names.length;
+      btn.disabled = n < 3 || total < 1;
+      btn.textContent = n < 3 ? '🕵️ Need at least 3 players' : `🕵️ Start Round (${n} players)`;
     } else {
       btn.disabled = total < 3;
       btn.textContent = total < 3 ? '▶ Pick a category to start' : `▶ Start Game (${total} names)`;
@@ -1043,6 +1066,7 @@
     if(gameMode === 'turns') startWhoFirst();
     else if(gameMode === 'party') startParty();
     else if(gameMode === 'friends') startFriendMode();
+    else if(gameMode === 'imposter') startImposterMode();
     else { ensureAudio(); runCountdownThen(startGame); }
   });
   document.getElementById('btn-replay').addEventListener('click', ()=>{ ensureAudio(); runCountdownThen(startGame); });
@@ -1336,6 +1360,7 @@
     partyState.idx = 0;
     partyState.leftoverPool = []; // Friend Mode names are player-submitted, not drawn from a
                                    // category pool, so there's nothing to switch in from.
+    partyState.mode = 'friend';
     showScreen('screen-party-reveal');
     renderRevealStep();
   }
@@ -1350,6 +1375,25 @@
     partyState.leftoverPool = shuffled.slice(playersConfig.names.length);
     partyState.assignments = picks.map((item,i)=>({ player: playersConfig.names[i] || `Player ${i+1}`, item }));
     partyState.idx = 0;
+    partyState.mode = 'party';
+    showScreen('screen-party-reveal');
+    renderRevealStep();
+  }
+
+  // --- Imposter mode: everyone but one player sees the same secret; the Imposter gets
+  // only the category as a hint, not the name itself. ---
+  function startImposterMode(){
+    ensureAudio();
+    const pool = buildPool();
+    if(pool.length < 1) return;
+    const names = playersConfig.names.slice();
+    if(names.length < 3) return;
+    const secret = pool[Math.floor(Math.random() * pool.length)];
+    const imposterIdx = Math.floor(Math.random() * names.length);
+    partyState.assignments = names.map((player, i) => ({ player, item: secret, isImposter: i === imposterIdx }));
+    partyState.leftoverPool = [];
+    partyState.idx = 0;
+    partyState.mode = 'imposter';
     showScreen('screen-party-reveal');
     renderRevealStep();
   }
@@ -1358,19 +1402,41 @@
     const total = partyState.assignments.length;
     const cur = partyState.assignments[partyState.idx];
     document.getElementById('reveal-player-label').textContent = cur.player;
-    document.getElementById('reveal-instruction').textContent =
-      `Everyone EXCEPT ${cur.player} should look. Press & hold to reveal, then pass it on!`;
-    document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel;
-    document.getElementById('reveal-name').textContent = cur.item.name;
-    document.getElementById('reveal-avatar').innerHTML = avatarMarkup(cur.item.name, cur.item.catIcon);
+
+    if(partyState.mode === 'imposter'){
+      document.getElementById('reveal-instruction').textContent =
+        `Only ${cur.player} should look at this! Everyone else, look away, then pass it on.`;
+      if(cur.isImposter){
+        document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel + ' — your only clue';
+        document.getElementById('reveal-name').textContent = "🕵️ You're the Imposter!";
+        document.getElementById('reveal-avatar').innerHTML =
+          `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--navy);">🕵️</div>`;
+      } else {
+        document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel;
+        document.getElementById('reveal-name').textContent = cur.item.name;
+        document.getElementById('reveal-avatar').innerHTML = avatarMarkup(cur.item.name, cur.item.catIcon);
+      }
+    } else {
+      document.getElementById('reveal-instruction').textContent =
+        `Everyone EXCEPT ${cur.player} should look. Press & hold to reveal, then pass it on!`;
+      document.getElementById('reveal-cat-badge').textContent = cur.item.catIcon + ' ' + cur.item.catLabel;
+      document.getElementById('reveal-name').textContent = cur.item.name;
+      document.getElementById('reveal-avatar').innerHTML = avatarMarkup(cur.item.name, cur.item.catIcon);
+    }
+
     document.getElementById('reveal-content').classList.remove('shown');
     renderDots(total, partyState.idx);
     document.getElementById('btn-reveal-next').textContent = (partyState.idx === total-1) ? 'Finish ✅' : 'Next Player ➜';
 
     const switchBtn = document.getElementById('btn-switch-identity');
-    const leftover = partyState.leftoverPool.length;
-    switchBtn.disabled = leftover === 0;
-    switchBtn.textContent = leftover > 0 ? `🔀 Switch (${leftover} left)` : '🔀 Switch (none left)';
+    if(partyState.mode === 'imposter'){
+      switchBtn.style.display = 'none';
+    } else {
+      switchBtn.style.display = '';
+      const leftover = partyState.leftoverPool.length;
+      switchBtn.disabled = leftover === 0;
+      switchBtn.textContent = leftover > 0 ? `🔀 Switch (${leftover} left)` : '🔀 Switch (none left)';
+    }
   }
 
   document.getElementById('btn-switch-identity').addEventListener('click', ()=>{
@@ -1397,9 +1463,14 @@
   document.getElementById('btn-reveal-next').addEventListener('click', ()=>{
     partyState.idx++;
     if(partyState.idx >= partyState.assignments.length){
-      renderAdminList();
-      document.getElementById('admin-list').style.display = 'none';
-      showScreen('screen-party-done');
+      if(partyState.mode === 'imposter'){
+        showScreen('screen-imposter-done');
+        resetImposterTruth();
+      } else {
+        renderAdminList();
+        document.getElementById('admin-list').style.display = 'none';
+        showScreen('screen-party-done');
+      }
     } else {
       renderRevealStep();
     }
@@ -1427,6 +1498,27 @@
 
   document.getElementById('btn-party-replay').addEventListener('click', startParty);
   document.getElementById('btn-party-menu').addEventListener('click', ()=>{
+    renderCategoryGrid();
+    showScreen('screen-start');
+  });
+
+  function resetImposterTruth(){
+    document.getElementById('imposter-truth').style.display = 'none';
+    document.getElementById('btn-reveal-imposter-truth').style.display = '';
+  }
+
+  document.getElementById('btn-reveal-imposter-truth').addEventListener('click', ()=>{
+    const secret = partyState.assignments[0].item;
+    const imposter = partyState.assignments.find(a => a.isImposter);
+    document.getElementById('imposter-truth-avatar').innerHTML = avatarMarkup(secret.name, secret.catIcon);
+    document.getElementById('imposter-truth-name').textContent = secret.name;
+    document.getElementById('imposter-truth-player').textContent = imposter ? imposter.player : '???';
+    document.getElementById('imposter-truth').style.display = 'block';
+    document.getElementById('btn-reveal-imposter-truth').style.display = 'none';
+  });
+
+  document.getElementById('btn-imposter-replay').addEventListener('click', startImposterMode);
+  document.getElementById('btn-imposter-menu').addEventListener('click', ()=>{
     renderCategoryGrid();
     showScreen('screen-start');
   });
