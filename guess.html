@@ -249,7 +249,7 @@
   .qbtn{ flex:1; border:2px solid var(--navy); border-radius:8px; padding:8px 0; font-weight:800;
     font-size:.82rem; font-family:inherit; cursor:pointer; background:var(--cream-soft); color:var(--navy); }
   .qbtn:active{ transform:translate(1px,1px); }
-  .qbtn-plus1.active{ background:var(--green); color:#fff; }
+  .qbtn-plus1.active, .qbtn-plus2.active{ background:var(--green); color:#fff; }
   .qbtn-minus1.active{ background:var(--yellow); color:var(--navy); }
   .qbtn-minus2.active{ background:var(--red); color:#fff; }
   .qbtn-clear{ flex:.7; }
@@ -2270,6 +2270,7 @@
           <button type="button" class="qbtn qbtn-minus1${p===-1?' active':''}" data-delta="-1">-1</button>
           <button type="button" class="qbtn qbtn-clear${p===0?' active':''}" data-delta="clear">Clear</button>
           <button type="button" class="qbtn qbtn-plus1${p===1?' active':''}" data-delta="1">+1</button>
+          <button type="button" class="qbtn qbtn-plus2${p===2?' active':''}" data-delta="2">+2</button>
         </div>
       </div>`;
     }).join('');
