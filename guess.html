@@ -150,7 +150,8 @@
     touch-action:none; cursor:grab; }
   .flashcard.flip180{ transform:rotate(180deg); }
   .avatar{ width:min(62vw, 230px); height:min(62vw, 230px); border-radius:24px; overflow:hidden; flex-shrink:0; border:3px solid var(--navy); background:#fff; }
-  .avatar img, .avatar svg{ display:block; width:100%; height:100%; object-fit:cover; }
+  .avatar img, .avatar svg{ display:block; width:100%; height:100%; object-fit:cover;
+    -webkit-touch-callout:none; -webkit-user-drag:none; user-drag:none; pointer-events:none; }
   .cat-badge{ position:absolute; top:14px; left:14px; background:var(--yellow); border:2px solid var(--navy);
     border-radius:20px; padding:4px 12px; font-size:.72rem; font-weight:800; color:var(--navy); }
   .flashcard h2{ font-size:1.5rem; margin:0; line-height:1.25; color:var(--navy); }
@@ -216,7 +217,8 @@
   .admin-row .name-blur{ filter:blur(6px); transition:filter .15s; font-weight:700; }
   .admin-row.revealed .name-blur{ filter:blur(0); }
   .admin-avatar{ width:38px; height:38px; border-radius:8px; overflow:hidden; flex-shrink:0; border:2px solid var(--navy); background:#fff; }
-  .admin-avatar img, .admin-avatar svg{ display:block; width:100%; height:100%; object-fit:cover; }
+  .admin-avatar img, .admin-avatar svg{ display:block; width:100%; height:100%; object-fit:cover;
+    -webkit-touch-callout:none; -webkit-user-drag:none; user-drag:none; pointer-events:none; }
 
   .lb-row{ display:flex; align-items:center; gap:10px; padding:11px 6px; border-bottom:2px solid rgba(23,19,74,.12); font-weight:700; }
   .lb-row:last-child{ border-bottom:none; }
