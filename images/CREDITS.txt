@@ -1399,3 +1399,7 @@ mona-lisa.jpg  —  Mona Lisa
 statue-of-liberty.jpg  —  Statue of Liberty
   Source: https://en.wikipedia.org/wiki/Statue_of_Liberty
   License: CC0  |  Author: AskALotl
+
+ganesh.jpg  —  Ganesh
+  Source: https://en.wikipedia.org/wiki/Ganesha
+  License: Public domain  |  Author: anonymous

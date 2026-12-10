@@ -344,7 +344,8 @@
     "Puss in Boots",
     "Grumpy Cat",
     "Mona Lisa",
-    "Statue of Liberty"
+    "Statue of Liberty",
+    "Ganesh"
   ],
   "skipped": [
     "Paul Shah",
@@ -430,6 +431,7 @@
     "Luffy",
     "Thanos",
     "Daffy Duck",
+    "Harambe",
     "Doge (Kabosu)",
     "Baburao (Hera Pheri)",
     "Gabbar Singh",
@@ -450,9 +452,7 @@
     "Mogambo",
     "Chulbul Pandey",
     "Chatur (3 Idiots)",
-    "Singham",
-    "Harambe",
-    "Keyboard Cat"
+    "Singham"
   ],
   "removedForRights": [
     {
