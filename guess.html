@@ -179,8 +179,15 @@
   .list-col ul{ list-style:none; margin:0; padding:0; font-size:.76rem; }
   .list-col li{ padding:4px 0; border-bottom:1px solid rgba(23,19,74,.1); }
 
-  .reveal-content{ display:flex; flex-direction:column; align-items:center; gap:14px; filter:blur(20px); transition:filter .15s; }
-  .reveal-content.shown{ filter:blur(0); }
+  .reveal-content{ display:none; flex-direction:column; align-items:center; gap:14px; }
+  .reveal-content.shown{ display:flex; }
+  .card-back{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+  #reveal-content.shown ~ .card-back{ display:none; }
+  .card-back-glyph{ width:140px; height:140px; border-radius:24px;
+    background:linear-gradient(135deg, var(--navy), #2a2566); border:3px solid var(--navy);
+    box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center;
+    font-size:3.4rem; color:#fff; }
+  .card-back-label{ font-weight:800; letter-spacing:3px; color:var(--muted); font-size:.72rem; }
   .hold-hint{ font-size:.78rem; color:var(--muted); margin-top:8px; font-weight:600; }
 
   .admin-list{ margin-top:4px; }
@@ -397,6 +404,10 @@
         <div class="reveal-content" id="reveal-content">
           <div class="avatar" id="reveal-avatar"></div>
           <h2 id="reveal-name">???</h2>
+        </div>
+        <div class="card-back">
+          <div class="card-back-glyph">❓</div>
+          <div class="card-back-label">MYSTERY</div>
         </div>
         <div class="hold-hint">👇 tap to reveal</div>
       </div>
