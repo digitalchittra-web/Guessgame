@@ -183,10 +183,29 @@
   .reveal-content.shown{ display:flex; }
   .card-back{ display:flex; flex-direction:column; align-items:center; gap:12px; }
   #reveal-content.shown ~ .card-back{ display:none; }
-  .card-back-glyph{ width:140px; height:140px; border-radius:24px;
-    background:linear-gradient(135deg, var(--navy), #2a2566); border:3px solid var(--navy);
-    box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center;
-    font-size:3.4rem; color:#fff; }
+  .card-back-glyph{
+    position:relative; width:168px; height:218px; border-radius:16px;
+    background:
+      repeating-linear-gradient(45deg, rgba(247,201,72,.07) 0 10px, transparent 10px 20px),
+      radial-gradient(circle at 50% 42%, #342d7a 0%, var(--navy) 70%);
+    border:5px solid var(--yellow); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-back-glyph::before{
+    content:''; position:absolute; inset:9px; border:2px solid rgba(247,201,72,.55); border-radius:9px;
+  }
+  .card-back-glyph .corner-mark{
+    position:absolute; font-size:1.1rem; font-weight:800; color:var(--yellow);
+    text-shadow:0 0 8px rgba(247,201,72,.5);
+  }
+  .card-back-glyph .corner-mark.tl{ top:12px; left:14px; }
+  .card-back-glyph .corner-mark.br{ bottom:12px; right:14px; transform:rotate(180deg); }
+  .card-back-glyph .center-medallion{
+    width:84px; height:84px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 38% 32%, rgba(247,201,72,.35), rgba(247,201,72,.05) 70%);
+    border:3px solid var(--yellow); box-shadow:0 0 22px rgba(247,201,72,.35);
+    font-size:2.6rem; color:var(--yellow);
+  }
   .card-back-label{ font-weight:800; letter-spacing:3px; color:var(--muted); font-size:.72rem; }
   .hold-hint{ font-size:.78rem; color:var(--muted); margin-top:8px; font-weight:600; }
 
@@ -406,7 +425,11 @@
           <h2 id="reveal-name">???</h2>
         </div>
         <div class="card-back">
-          <div class="card-back-glyph">❓</div>
+          <div class="card-back-glyph">
+            <span class="corner-mark tl">?</span>
+            <div class="center-medallion">❓</div>
+            <span class="corner-mark br">?</span>
+          </div>
           <div class="card-back-label">MYSTERY</div>
         </div>
         <div class="hold-hint">👇 tap to reveal</div>
