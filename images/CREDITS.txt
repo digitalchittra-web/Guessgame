@@ -1494,9 +1494,6 @@ amy-winehouse.jpg  —  Amy Winehouse
   Source: https://en.wikipedia.org/wiki/Amy_Winehouse
   License: CC BY-SA 2.0 fr  |  Author: Rama
 
-queen.jpg  —  Queen
-  Source: https://commons.wikimedia.org/wiki/File:Queen%20Wilhelmina2.jpg
-  License: Public domain  |  Author: George J. Verbeck / After Thérèse Schwartze
 
 coldplay.jpg  —  Coldplay
   Source: https://en.wikipedia.org/wiki/Coldplay
@@ -1510,13 +1507,7 @@ metallica.jpg  —  Metallica
   Source: https://en.wikipedia.org/wiki/Metallica
   License: CC0  |  Author: Library of Congress Life
 
-pink-floyd.jpg  —  Pink Floyd
-  Source: https://commons.wikimedia.org/wiki/File:Montage%20du%20d%C3%B4me%20Pink%20Floyd%20Dark%20Side%20of%20the%20Moon%20360.jpg
-  License: CC0  |  Author: JeanPaulGRingault
 
-eagles.jpg  —  Eagles
-  Source: https://commons.wikimedia.org/wiki/File:Fighting%20white-tailed%20eagles%20(Haliaeetus%20albicilla)%20(2).jpg
-  License: CC BY-SA 4.0  |  Author: Andreas Weith
 
 nirvana.jpg  —  Nirvana
   Source: https://en.wikipedia.org/wiki/Nirvana_(band)
@@ -1923,9 +1914,6 @@ sunidhi-chauhan.jpg  —  Sunidhi Chauhan
   Source: https://en.wikipedia.org/wiki/Sunidhi_Chauhan
   License: CC BY 4.0  |  Author: GaiusAugustine
 
-pritam.jpg  —  Pritam
-  Source: https://commons.wikimedia.org/wiki/File:Khairdeen%20urf%20Pritam%2C%20Black%20and%20White.jpg
-  License: CC BY-SA 4.0  |  Author: Satdeep Gill  |  Commons note: personality
 
 jubin-nautiyal.jpg  —  Jubin Nautiyal
   Source: https://en.wikipedia.org/wiki/Jubin_Nautiyal
@@ -1939,13 +1927,7 @@ jungkook.jpg  —  Jungkook
   Source: https://commons.wikimedia.org/wiki/File:Jeon%20Jungkook%20at%20the%20White%20House%2C%2031%20May%202022.jpg
   License: Public domain  |  Author: The White House
 
-lisa.jpg  —  Lisa
-  Source: https://commons.wikimedia.org/wiki/File:Mona%20Lisa%2C%20by%20Leonardo%20da%20Vinci%2C%20from%20C2RMF%20retouched.jpg
-  License: Public domain  |  Author: Leonardo da Vinci
 
-psy.jpg  —  PSY
-  Source: https://commons.wikimedia.org/wiki/File:Anjuna%20Beach%2C%20Goa%2C%20India%2C%20Legendary%20Curlies%20beach%20shack.jpg
-  License: CC BY 4.0  |  Author: Vyacheslav Argenberg
 
 iu.jpg  —  IU
   Source: https://en.wikipedia.org/wiki/IU_(entertainer)
@@ -2050,3 +2032,16 @@ christopher-columbus.jpg  —  Christopher Columbus
 jeffrey-epstein.jpg  —  Jeffrey Epstein
   Source: https://en.wikipedia.org/wiki/Jeffrey_Epstein
   License: Public domain  |  Author: U.S. Virgin Islands, Department of Justice
+
+lisa.jpg  —  Lisa
+  Source: https://en.wikipedia.org/wiki/Lisa_(rapper)
+  License: CC BY 3.0  |  Author: 티비텐  |  Commons note: personality
+queen.jpg  —  Queen
+  Source: https://en.wikipedia.org/wiki/Queen_(band)
+  License: Public domain  |  Author: Koh Hasebe; Distributed by Elektra Records
+eagles.jpg  —  Eagles
+  Source: https://en.wikipedia.org/wiki/Eagles_(band)
+  License: CC BY-SA 2.0  |  Author: Steve Alexander
+pritam.jpg  —  Pritam
+  Source: https://en.wikipedia.org/wiki/Pritam_(composer)
+  License: CC BY-SA 4.0  |  Author: Vikas Nopany

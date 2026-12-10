@@ -62,7 +62,15 @@ async function searchTitle(query) {
 const WIKI_TITLE_OVERRIDES = {
   'Ram': 'Rama',
   'Ravan': 'Ravana',
-  'Laxman': 'Lakshmana'
+  'Laxman': 'Lakshmana',
+  // Bare single-word band/stage names that collide with a far more common Wikipedia
+  // topic of the same word (a royal title, the bird, the painting) -- forcing the
+  // specific disambiguated article fixes both the lookup AND the Commons-search
+  // fallback, since both reuse this same override as their search term.
+  'Lisa': 'Lisa (rapper)',
+  'Queen': 'Queen (band)',
+  'Eagles': 'Eagles (band)',
+  'Pritam': 'Pritam (composer)'
 };
 
 async function getCommonsThumb(name) {
@@ -238,11 +246,16 @@ async function main() {
   // Jesus Christ stays on the generated avatar for a factual reason, not a taste call --
   // no authentic photograph exists (predates photography).
   const NO_PHOTO_BY_DESIGN = new Set(['Jesus Christ']);
-  // These two have produced a different WRONG match on every retry (Harambe: a cluttered
-  // zoo memorial board, never a clean photo; Keyboard Cat: random unrelated kittens each
-  // time, never the actual famous cat) -- excluded so re-running the fetch doesn't keep
-  // generating new wrong matches that need re-verifying from scratch each time.
-  const UNRELIABLE_SEARCH = new Set(['Harambe', 'Keyboard Cat']);
+  // These have produced a WRONG match via the Commons-search fallback (free-text search
+  // over arbitrary uploader captions has no way to tell the right subject from an
+  // unrelated file that happens to share the same caption word) -- excluded so
+  // re-running the fetch doesn't keep generating new wrong matches that need
+  // re-verifying from scratch each time. Harambe/Keyboard Cat: a cluttered zoo memorial
+  // board / random unrelated kittens. PSY: matched a beach scene, and the Wikipedia
+  // infobox candidate itself is filename-flagged as a logo. Pink Floyd: matched an
+  // unrelated event tent/dome, and the bare title isn't ambiguous so there's no
+  // disambiguated override to redirect it to.
+  const UNRELIABLE_SEARCH = new Set(['Harambe', 'Keyboard Cat', 'PSY', 'Pink Floyd']);
   const fetchableNames = CATEGORY_DEFS.filter(cat => cat.key !== 'cartoons' && cat.key !== 'desi')
     .reduce((acc, cat) => acc.concat(cat.names), [])
     .filter(n => !NO_PHOTO_BY_DESIGN.has(n) && !UNRELIABLE_SEARCH.has(n));
