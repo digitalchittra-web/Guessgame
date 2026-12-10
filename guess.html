@@ -1457,7 +1457,7 @@
 
   const revealCard = document.getElementById('reveal-card');
   const revealContent = document.getElementById('reveal-content');
-  revealCard.addEventListener('click', ()=> revealContent.classList.add('shown'));
+  ['pointerdown','touchstart'].forEach(ev => revealCard.addEventListener(ev, ()=> revealContent.classList.add('shown')));
 
   document.getElementById('btn-reveal-next').addEventListener('click', ()=>{
     partyState.idx++;
