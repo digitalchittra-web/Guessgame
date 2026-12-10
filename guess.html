@@ -25,6 +25,7 @@
   body{
     font-family:'Poppins','Segoe UI',system-ui,Arial,sans-serif;
     background:var(--blue);
+    transition:background .35s ease;
     color:var(--navy);
     min-height:100vh;
     display:flex;
@@ -613,7 +614,24 @@
 
   let gameMode = 'solo'; // 'solo' | 'turns' | 'party'
 
-  const playersConfig = { names:['Player 1','Player 2'] };
+  const playersConfig = { names:['Player 1','Player 2'], colors:[] };
+
+  // Evenly spaces a hue per player around the color wheel (so colors always stay
+  // maximally distinct no matter how many players there are), starting from a random
+  // rotation each round so it's not the same colors in the same order every time.
+  function assignPlayerColors(){
+    const n = playersConfig.names.length;
+    const hueOffset = Math.floor(Math.random() * 360);
+    playersConfig.colors = playersConfig.names.map((_, i) =>
+      `hsl(${Math.round(hueOffset + i * (360 / n)) % 360}, 62%, 40%)`
+    );
+  }
+  function setTurnBackground(idx){
+    document.body.style.background = (playersConfig.colors && playersConfig.colors[idx]) || '';
+  }
+  function resetTurnBackground(){
+    document.body.style.background = '';
+  }
   const partyState = { assignments: [], idx: 0, leftoverPool: [], mode: 'party' };
   const turnState = { baseNames: [], order: [], idx: 0, results: [] };
   const friendState = { names: [], perm: [], submitted: [], inputIdx: 0 };
@@ -1284,6 +1302,7 @@
   /* ---------------- TURNS MODE: WHO GOES FIRST / PASS / LEADERBOARD ---------------- */
   function startWhoFirst(){
     turnState.baseNames = playersConfig.names.slice();
+    assignPlayerColors();
     const list = document.getElementById('whofirst-list');
     list.innerHTML = turnState.baseNames.map((nm,i)=>
       `<button class="btn-select" data-i="${i}">${nm} goes first <span class="arrow">➜</span></button>`
@@ -1323,12 +1342,14 @@
     const playerIdx = turnState.order[turnState.idx];
     document.getElementById('passturn-name').textContent = turnState.baseNames[playerIdx];
     document.getElementById('passturn-progress').textContent = `Turn ${turnState.idx+1} of ${turnState.order.length}`;
+    setTurnBackground(playerIdx);
     showScreen('screen-passturn');
   }
 
   document.getElementById('btn-start-turn').addEventListener('click', ()=>{ ensureAudio(); runCountdownThen(startGame); });
 
   function renderLeaderboard(){
+    resetTurnBackground();
     const sorted = turnState.results.slice().sort((a,b)=>b.score-a.score);
     document.getElementById('leaderboard-list').innerHTML = sorted.map((r,i)=>{
       const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;
@@ -1338,6 +1359,7 @@
 
   document.getElementById('btn-leaderboard-replay').addEventListener('click', startWhoFirst);
   document.getElementById('btn-leaderboard-menu').addEventListener('click', ()=>{
+    resetTurnBackground();
     renderCategoryGrid();
     showScreen('screen-start');
   });
@@ -1346,6 +1368,7 @@
   function startFriendMode(){
     const names = playersConfig.names.slice();
     if(names.length < 2) return;
+    assignPlayerColors();
     friendState.names = names;
     friendState.perm = derangement(names.length);
     friendState.submitted = new Array(names.length).fill(null);
@@ -1365,6 +1388,7 @@
     document.getElementById('friend-input-target-hide').textContent = target;
     document.getElementById('friend-input-target').textContent = target;
     document.getElementById('friend-name-input').value = '';
+    setTurnBackground(i);
   }
 
   document.getElementById('btn-friend-ready').addEventListener('click', ()=>{
@@ -1406,6 +1430,7 @@
     ensureAudio();
     const pool = buildPool();
     if(pool.length < playersConfig.names.length) return;
+    assignPlayerColors();
     const shuffled = shuffle(pool);
     const picks = shuffled.slice(0, playersConfig.names.length);
     partyState.leftoverPool = shuffled.slice(playersConfig.names.length);
@@ -1424,6 +1449,7 @@
     if(pool.length < 1) return;
     const names = playersConfig.names.slice();
     if(names.length < 3) return;
+    assignPlayerColors();
     const secret = pool[Math.floor(Math.random() * pool.length)];
     const imposterIdx = Math.floor(Math.random() * names.length);
     partyState.assignments = names.map((player, i) => ({ player, item: secret, isImposter: i === imposterIdx }));
@@ -1438,6 +1464,7 @@
     const total = partyState.assignments.length;
     const cur = partyState.assignments[partyState.idx];
     document.getElementById('reveal-player-label').textContent = cur.player;
+    setTurnBackground(partyState.idx);
 
     if(partyState.mode === 'imposter'){
       document.getElementById('reveal-instruction').textContent =
@@ -1498,6 +1525,7 @@
   document.getElementById('btn-reveal-next').addEventListener('click', ()=>{
     partyState.idx++;
     if(partyState.idx >= partyState.assignments.length){
+      resetTurnBackground();
       if(partyState.mode === 'imposter'){
         showScreen('screen-imposter-done');
         resetImposterTruth();
@@ -1533,6 +1561,7 @@
 
   document.getElementById('btn-party-replay').addEventListener('click', startParty);
   document.getElementById('btn-party-menu').addEventListener('click', ()=>{
+    resetTurnBackground();
     renderCategoryGrid();
     showScreen('screen-start');
   });
@@ -1554,6 +1583,7 @@
 
   document.getElementById('btn-imposter-replay').addEventListener('click', startImposterMode);
   document.getElementById('btn-imposter-menu').addEventListener('click', ()=>{
+    resetTurnBackground();
     renderCategoryGrid();
     showScreen('screen-start');
   });
